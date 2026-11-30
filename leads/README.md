@@ -4,7 +4,7 @@ The site is static (GitHub Pages), so there is no server. Four free services do 
 
 ```js
 const CONFIG = {
-  whatsapp: "910000000000",
+  whatsapp: "919825518567",
   instagram: "halapenohomes",
   email:    "hello@halapenohomes.com",
   leads:    "",   // ← Google Apps Script web-app URL (step 1)

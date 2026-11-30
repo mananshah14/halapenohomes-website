@@ -16,7 +16,7 @@ Drop this file in as `CLAUDE.md` at the repo root (or `~/.claude/CLAUDE.md`). Ev
 - **Enquiry channel:** **WhatsApp only** (pre-filled `wa.me` links). No form backend, no email capture forms.
 - **Society disclosure:** **do NOT name the society or flat on the website** (owner reversed this on 25 Nov 2026 — "remove the flat name"). Then "not TMI on the flat name and all" (same day): no room dimensions, no map link. FINAL rule (25 Nov 2026, last word): **"Do not put any name of the society"** — no Godrej, no Green Glades, no Garden City anywhere on the site. The location may be given as "S.G. Highway, Ahmedabad" only. Home name in CONFIG is "S.G. Highway". The Godrej disclaimer was removed with the name. Amenities may still be listed generically. Keep the line that Halapeno is an independent operator and amenities are subject to the society's rules. The society name (Godrej Green Glades, Godrej Garden City) stays in this file for internal reference and in the Customer Service Agreement, not on the site.
 - **Logo:** not yet supplied ("will add soon"). Site currently uses a text wordmark. **Tagline:** the deck's tagline slide was image-only and could not be extracted — still unknown.
-- **Contact details:** not yet supplied. Placeholders in code: WhatsApp `910000000000`, Instagram `halapenohomes`, email `hello@halapenohomes.com`.
+- **Contact details:** not yet supplied. Placeholders in code: WhatsApp `919825518567` (set 30 Nov 2026 from the owner), Instagram `halapenohomes`, email `hello@halapenohomes.com`.
 
 ## 2. Brand deck (source of truth — "Green Modern Brand Strategy Presentation", 12 slides)
 
@@ -135,7 +135,7 @@ CNAME, .nojekyll, README.md, DEPLOY.md, CLAUDE.md
 **Everything editable lives in the `CONFIG` object at the bottom of `src/template.html`:**
 ```js
 const CONFIG = {
-  whatsapp: "910000000000",   // placeholder — owner has not supplied the number yet
+  whatsapp: "919825518567",   // the owner's WhatsApp number (set 30 Nov 2026)
   instagram: "halapenohomes",
   email: "hello@halapenohomes.com",
   leads: "",     // Google Apps Script web-app URL — form leads + button clicks POST here (leads/Code.gs, leads/README.md)
@@ -170,7 +170,7 @@ Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `asset
 
 ## 10. Open items — ask the owner, don't assume
 
-1. WhatsApp business number (CONFIG still `910000000000` — the viewing form and every button point at it), Instagram handle, email.
+1. WhatsApp business number (CONFIG still `919825518567` (set 30 Nov 2026 from the owner) — the viewing form and every button point at it), Instagram handle, email.
 1b. The four IDs for `CONFIG.leads` / `ga4` / `clarity` / `cloudflare` once the owner follows `leads/README.md` (Apps Script deployment, GA4 property, Clarity project) — paste, rebuild, push.
 2. The full-house walk-through film (being recorded by the owner's friend) → `assets/walk.mp4` + poster; the gallery label "coming soon" then goes.
 3. Logo in the header (`halapeno-homes-logo-transparent.png` exists; the site still uses the text wordmark).
