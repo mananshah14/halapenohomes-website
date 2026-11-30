@@ -442,6 +442,7 @@ const CONFIG = {
   leads:   "",                     // Google Apps Script web-app URL (see leads/README.md) — leads POST here, empty = off
   ga4:     "",                     // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" — empty = off
   clarity: "",                     // Microsoft Clarity project ID, e.g. "abcdefghij" — empty = off
+  cloudflare: "",                  // Cloudflare Web Analytics token (32 hex chars) — empty = off
   homes: [
     { code: "HH·01", name: "S.G. Highway", area: "Ahmedabad" },
     { code: "HH·02", name: "Next home",    area: "Ahmedabad" },
@@ -462,6 +463,9 @@ const track=(name,params={})=>{
 if(CONFIG.ga4){
   const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga4; document.head.appendChild(g);
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag("js",new Date()); gtag("config",CONFIG.ga4,{anonymize_ip:true});
+}
+if(CONFIG.cloudflare){
+  const c=document.createElement("script"); c.defer=true; c.src="https://static.cloudflareinsights.com/beacon.min.js"; c.setAttribute("data-cf-beacon",JSON.stringify({token:CONFIG.cloudflare})); document.head.appendChild(c);
 }
 if(CONFIG.clarity){
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CONFIG.clarity);

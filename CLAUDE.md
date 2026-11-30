@@ -141,6 +141,7 @@ const CONFIG = {
   leads: "",     // Google Apps Script web-app URL — form leads + button clicks POST here (leads/Code.gs, leads/README.md)
   ga4: "",       // GA4 Measurement ID — loads gtag only when set
   clarity: "",   // Microsoft Clarity project ID — loads only when set
+  cloudflare: "",// Cloudflare Web Analytics token — loads the beacon only when set (cookie-free page views)
   homes: [ { code:"HH·01", name:"S.G. Highway", area:"Ahmedabad" }, { code:"HH·02", name:"Next home", area:"Ahmedabad" } ],
 };
 ```
@@ -170,7 +171,7 @@ Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `asset
 ## 10. Open items — ask the owner, don't assume
 
 1. WhatsApp business number (CONFIG still `910000000000` — the viewing form and every button point at it), Instagram handle, email.
-1b. The three IDs for `CONFIG.leads` / `ga4` / `clarity` once the owner follows `leads/README.md` (Apps Script deployment, GA4 property, Clarity project) — paste, rebuild, push.
+1b. The four IDs for `CONFIG.leads` / `ga4` / `clarity` / `cloudflare` once the owner follows `leads/README.md` (Apps Script deployment, GA4 property, Clarity project) — paste, rebuild, push.
 2. The full-house walk-through film (being recorded by the owner's friend) → `assets/walk.mp4` + poster; the gallery label "coming soon" then goes.
 3. Logo in the header (`halapeno-homes-logo-transparent.png` exists; the site still uses the text wordmark).
 4. Clean reshoot of the flat (pillow plastic, mattress label, kitchen and bathroom are unusable as shot); the living room once the projector wall is finished.

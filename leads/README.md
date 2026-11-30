@@ -1,6 +1,6 @@
 # Leads + analytics for halapenohomes.com (all free)
 
-The site is static (GitHub Pages), so there is no server. Three free services do the work; each one switches on the moment its ID is pasted into the `CONFIG` block at the bottom of `src/template.html` (then `python3 src/build.py`, commit, push).
+The site is static (GitHub Pages), so there is no server. Four free services do the work; each one switches on the moment its ID is pasted into the `CONFIG` block at the bottom of `src/template.html` (then `python3 src/build.py`, commit, push).
 
 ```js
 const CONFIG = {
@@ -10,6 +10,7 @@ const CONFIG = {
   leads:    "",   // ← Google Apps Script web-app URL (step 1)
   ga4:      "",   // ← Google Analytics 4 Measurement ID, "G-XXXXXXXXXX" (step 2)
   clarity:  "",   // ← Microsoft Clarity project ID (step 3)
+  cloudflare: "", // ← Cloudflare Web Analytics token (step 4)
   ...
 };
 ```
@@ -46,6 +47,14 @@ The site sends these events automatically: `whatsapp_click` (with the button's l
 3. Paste it into `CONFIG.clarity`, rebuild, push.
 
 Clarity shows scroll depth on the hero, which deck cards people stop on, rage-clicks, and full recordings of visits. The same custom events (`viewing_request` etc.) appear there as filters.
+
+## 4. Cloudflare Web Analytics — cookie-free, you already have the account (2 minutes)
+
+1. https://dash.cloudflare.com → left menu **Analytics & Logs → Web Analytics** → **Add a site** → hostname `halapenohomes.com`.
+2. Cloudflare shows a JS snippet; copy only the **token** (the 32-character string after `"token":`).
+3. Paste it into `CONFIG.cloudflare`, rebuild, push.
+
+This one sets no cookies, so it needs no consent banner, and it's the quickest glance at page views, countries, referrers and Core Web Vitals. (If you ever switch the DNS records to Proxied/orange-cloud, Cloudflare can also inject it automatically and you can leave the token empty — but the snippet works either way.)
 
 ## Privacy note
 
