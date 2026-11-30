@@ -138,9 +138,13 @@ const CONFIG = {
   whatsapp: "910000000000",   // placeholder — owner has not supplied the number yet
   instagram: "halapenohomes",
   email: "hello@halapenohomes.com",
+  leads: "",     // Google Apps Script web-app URL — form leads + button clicks POST here (leads/Code.gs, leads/README.md)
+  ga4: "",       // GA4 Measurement ID — loads gtag only when set
+  clarity: "",   // Microsoft Clarity project ID — loads only when set
   homes: [ { code:"HH·01", name:"S.G. Highway", area:"Ahmedabad" }, { code:"HH·02", name:"Next home", area:"Ahmedabad" } ],
 };
 ```
+**Analytics + leads (added 30 Nov 2026, all free, all off until the IDs are pasted):** `track(name, params)` sends an event to GA4 (`gtag`), Clarity and — for clicks — the leads sheet; events: `whatsapp_click{label}`, `viewing_request{how}`, `video_play`, `instagram_click`, `email_click`. `lead(data)` POSTs JSON (text/plain, no-cors, keepalive) to `CONFIG.leads`; the Apps Script in `leads/Code.gs` appends to a **Leads** tab (with a Status dropdown) or a **Clicks** tab and emails the owner on every lead. The form has a hidden honeypot field `company`; a filled honeypot is dropped silently. The form still opens WhatsApp pre-filled, then shows "Request sent". Setup steps for the owner are in `leads/README.md`.
 Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `assets/sq-*.jpg`). Gallery photos are plain `<figure>`s in `#gallery`. All WhatsApp links come from `data-wa="message"` attributes wired to `CONFIG.whatsapp`; the viewing form builds its own message.
 
 **Conventions:** single static HTML, no framework, no build tools beyond `build.py`; CDN-free (sandbox egress blocks cdnjs/jsdelivr — vendor anything into `assets/`); Chillax 400/600 only + Pinyon Script (Google Fonts) for script accents; four brand colours only; never name the society or the flat; no prices; never say there is only one home.
@@ -166,6 +170,7 @@ Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `asset
 ## 10. Open items — ask the owner, don't assume
 
 1. WhatsApp business number (CONFIG still `910000000000` — the viewing form and every button point at it), Instagram handle, email.
+1b. The three IDs for `CONFIG.leads` / `ga4` / `clarity` once the owner follows `leads/README.md` (Apps Script deployment, GA4 property, Clarity project) — paste, rebuild, push.
 2. The full-house walk-through film (being recorded by the owner's friend) → `assets/walk.mp4` + poster; the gallery label "coming soon" then goes.
 3. Logo in the header (`halapeno-homes-logo-transparent.png` exists; the site still uses the text wordmark).
 4. Clean reshoot of the flat (pillow plastic, mattress label, kitchen and bathroom are unusable as shot); the living room once the projector wall is finished.

@@ -1,0 +1,52 @@
+# Leads + analytics for halapenohomes.com (all free)
+
+The site is static (GitHub Pages), so there is no server. Three free services do the work; each one switches on the moment its ID is pasted into the `CONFIG` block at the bottom of `src/template.html` (then `python3 src/build.py`, commit, push).
+
+```js
+const CONFIG = {
+  whatsapp: "910000000000",
+  instagram: "halapenohomes",
+  email:    "hello@halapenohomes.com",
+  leads:    "",   // ← Google Apps Script web-app URL (step 1)
+  ga4:      "",   // ← Google Analytics 4 Measurement ID, "G-XXXXXXXXXX" (step 2)
+  clarity:  "",   // ← Microsoft Clarity project ID (step 3)
+  ...
+};
+```
+
+While an ID is empty that service is simply off — nothing loads, nothing breaks.
+
+## 1. Leads → a Google Sheet + email alert (5 minutes)
+
+1. Go to https://sheets.new and name the sheet **Halapeno Homes — Leads**.
+2. **Extensions → Apps Script.** Delete the sample code, paste in the whole of `leads/Code.gs`, and save (⌘S).
+   Optional: set `NOTIFY_EMAIL = "you@…"` at the top if alerts should go somewhere other than the sheet owner's Gmail.
+3. In the toolbar pick the function **setup** and press **▶ Run**. Google asks you to authorise once (Advanced → Go to project → Allow). This creates the **Leads** and **Clicks** tabs with headers and a Status dropdown (New · Contacted · Viewing booked · Viewed · Signed · Not now).
+4. **Deploy → New deployment → ⚙ Web app.** Description "leads", *Execute as: Me*, *Who has access: Anyone* → Deploy. Copy the **Web app URL** (`https://script.google.com/macros/s/…/exec`).
+5. Paste it into `CONFIG.leads`, rebuild, push. Test by submitting the Book-a-viewing form on the live site: a row appears in **Leads** and an email arrives within a few seconds.
+
+What gets recorded: time, name, phone, preferred viewing (in person / video call / send the video), page, referrer, UTM tags, phone-or-desktop. Button clicks (WhatsApp us, List your flat, Instagram, Email, video play) go to the **Clicks** tab so you can see interest even from people who never fill the form. The form keeps opening WhatsApp with the details pre-filled, so the conversation still starts instantly.
+
+Editing the script later: change it, then **Deploy → Manage deployments → ✎ → Version: New** → Deploy (the URL stays the same).
+
+Email quota on a free Gmail is 100 alerts/day — far more than needed.
+
+## 2. Google Analytics 4 (3 minutes)
+
+1. https://analytics.google.com → Admin → **Create property** → name "Halapeno Homes", time zone India, currency INR.
+2. Platform **Web**, URL `https://halapenohomes.com`, stream name "Website".
+3. Copy the **Measurement ID** (`G-…`) into `CONFIG.ga4`, rebuild, push.
+
+The site sends these events automatically: `whatsapp_click` (with the button's label), `viewing_request` (with how), `video_play`, `instagram_click`, `email_click`. In GA4 → Admin → Events, toggle `viewing_request` and `whatsapp_click` as **key events** to see conversions on the dashboard. Realtime shows visitors within a minute of going live.
+
+## 3. Microsoft Clarity — heatmaps and session recordings (2 minutes)
+
+1. https://clarity.microsoft.com → **Add new project** → name "Halapeno Homes", site `halapenohomes.com`.
+2. Setup → **Install tracking code manually** → copy only the project ID (the short string in `clarity.ms/tag/XXXXXXXXXX`).
+3. Paste it into `CONFIG.clarity`, rebuild, push.
+
+Clarity shows scroll depth on the hero, which deck cards people stop on, rage-clicks, and full recordings of visits. The same custom events (`viewing_request` etc.) appear there as filters.
+
+## Privacy note
+
+GA4 and Clarity set cookies. The form text already says "We use your details only to arrange it." If the site ever targets EU visitors, add a cookie banner; for India as it stands, a short privacy line in the footer is enough — ask and it can be added.

@@ -196,6 +196,8 @@
   .form select option{color:var(--brown)}
   .form button{width:100%;justify-content:center;margin-top:6px;height:46px}
   .form .fine{margin-top:12px;font-size:12px;color:var(--ink-2);line-height:1.6}
+  .form .fine.ok{color:var(--cream);font-weight:600}
+  .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
   /* ===== ROSTER (used inside the What's-included box) ===== */
   .roster{background:var(--ground-2);padding:clamp(80px,10vw,130px) 0}
@@ -381,12 +383,14 @@
       <div class="box form rv d3" id="book">
         <div class="box-h">Book a viewing</div>
         <form id="viewForm" autocomplete="on">
+          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
           <label>Your name<input name="name" required placeholder="So we know who we're talking to"></label>
           <label>Phone or WhatsApp number<input name="phone" type="tel" required inputmode="tel" placeholder="+91"></label>
           <label>How would you like to see it?
             <select name="how"><option>In person</option><option>On a live video call</option><option>Send me the walk-through video</option></select></label>
           <button class="btn solid" type="submit">Book a viewing</button>
-          <p class="fine">Opens WhatsApp with your details filled in. Viewings are in person, on a live video call, or we send you the full walk-through video.</p>
+          <p class="fine">Opens WhatsApp with your details filled in. Viewings are in person, on a live video call, or we send you the full walk-through video. We use your details only to arrange it.</p>
+          <p class="fine ok" id="viewOk" hidden>Got it — we'll be in touch shortly. If WhatsApp didn't open, message us from the button below.</p>
         </form>
       </div>
     </div>
@@ -428,6 +432,9 @@ const CONFIG = {
   whatsapp: "910000000000",        // country code + number, no "+"
   instagram: "halapenohomes",
   email: "hello@halapenohomes.com",
+  leads:   "",                     // Google Apps Script web-app URL (see leads/README.md) — leads POST here, empty = off
+  ga4:     "",                     // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" — empty = off
+  clarity: "",                     // Microsoft Clarity project ID, e.g. "abcdefghij" — empty = off
   homes: [
     { code: "HH·01", name: "S.G. Highway", area: "Ahmedabad" },
     { code: "HH·02", name: "Next home",    area: "Ahmedabad" },
@@ -439,10 +446,33 @@ const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduce) document.documentElement.classList.add("js-motion");
 
+/* ---- analytics: GA4 + Clarity load only when an ID is set; `track` is safe to call either way ---- */
+const track=(name,params={})=>{
+  try{ if(window.gtag) gtag("event",name,params); }catch(_){}
+  try{ if(window.clarity) clarity("event",name); }catch(_){}
+  try{ if(CONFIG.leads && name!=="viewing_request") lead({type:"click",event:name,...params}); }catch(_){}
+};
+if(CONFIG.ga4){
+  const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga4; document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag("js",new Date()); gtag("config",CONFIG.ga4,{anonymize_ip:true});
+}
+if(CONFIG.clarity){
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CONFIG.clarity);
+}
+/* ---- leads: fire-and-forget POST to the Google Apps Script (lands in the Sheet + email alert) ---- */
+const lead=d=>{
+  if(!CONFIG.leads) return;
+  const u=new URL(location.href), utm={};
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k=>{if(u.searchParams.get(k)) utm[k]=u.searchParams.get(k)});
+  const body=JSON.stringify({...d,...utm,page:u.pathname+u.search,referrer:document.referrer||"",ua:navigator.userAgent,ts:new Date().toISOString()});
+  try{ fetch(CONFIG.leads,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}); }
+  catch(_){ try{ navigator.sendBeacon(CONFIG.leads,body); }catch(__){} }
+};
+
 /* ---- wiring ---- */
-$$("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
-$("#igFoot").href=`https://instagram.com/${CONFIG.instagram}`;
-$("#mailBtn").href=$("#mailFoot").href=`mailto:${CONFIG.email}`;
+$$("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa); a.addEventListener("click",()=>track("whatsapp_click",{label:a.textContent.trim()}));});
+$("#igFoot").href=`https://instagram.com/${CONFIG.instagram}`; $("#igFoot").addEventListener("click",()=>track("instagram_click"));
+$("#mailBtn").href=$("#mailFoot").href=`mailto:${CONFIG.email}`; [$("#mailBtn"),$("#mailFoot")].forEach(a=>a.addEventListener("click",()=>track("email_click")));
 $("#yr").textContent=new Date().getFullYear();
 
 /* ---- footer wordmark: fit to the wrap width ---- */
@@ -490,14 +520,19 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
   const v=$("#galVid"); if(!v) return;
   const fit=()=>{ if(!v.videoWidth) return; v.style.aspectRatio=v.videoWidth+"/"+v.videoHeight; v.closest(".gbody").classList.toggle("wide",v.videoWidth>v.videoHeight); };
   v.addEventListener("loadedmetadata",fit); fit();
+  v.addEventListener("play",()=>track("video_play"),{once:true});
 })();
 
 /* ---- book a viewing: name + number → WhatsApp, pre-filled ---- */
 (function(){
   const f=$("#viewForm"); if(!f) return;
   f.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+    if(d.company) return;                                   // honeypot: bots fill the hidden field
+    lead({type:"lead",name:d.name,phone:d.phone,how:d.how});
+    track("viewing_request",{how:d.how});
     const msg=`Hi Halapeno Homes! I'd like to book a viewing.\nName: ${d.name}\nNumber: ${d.phone}\nPreferred: ${d.how}`;
-    window.open(wa(msg),"_blank","noopener");});
+    window.open(wa(msg),"_blank","noopener");
+    $("#viewOk").hidden=false; f.querySelector("button").textContent="Request sent";});
 })();
 
 /* ---- reveals: fire once, never un-reveal; only when motion is allowed ---- */
