@@ -18,10 +18,12 @@ html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<met
 (root/'index.html').write_text(html)
 # single-file preview with images inlined (for claude.ai artifact republish); not committed
 out = root/'src'/'dist'; out.mkdir(exist_ok=True)
-art = re.sub(r'\{\{IMG:([^}]+)\}\}', lambda m: 'data:image/jpeg;base64,'+base64.b64encode((assets/m.group(1)).read_bytes()).decode(), tpl)
+mime = lambda n: 'image/png' if n.endswith('.png') else 'image/jpeg'
+art = re.sub(r'\{\{IMG:([^}]+)\}\}', lambda m: 'data:'+mime(m.group(1))+';base64,'+base64.b64encode((assets/m.group(1)).read_bytes()).decode(), tpl)
 art = re.sub(r'\{\{VID:([^}]+)\}\}', lambda m: 'data:video/mp4;base64,'+base64.b64encode((assets/m.group(1)).read_bytes()).decode(), art)
 # fonts inlined too (the artifact host blocks relative/external assets), and relative preloads dropped
 art = re.sub(r'url\("assets/fonts/([^"]+)"\)', lambda m: 'url("data:font/woff2;base64,'+base64.b64encode((assets/'fonts'/m.group(1)).read_bytes()).decode()+'")', art)
 art = re.sub(r'<link rel="preload" href="assets/fonts/[^>]+>\n', '', art)
+art = re.sub(r'<link rel="(icon|manifest)" href="(favicon\.ico|site\.webmanifest)"[^>]*>\n', '', art)   # root-relative files don't exist on the artifact host
 (out/'halapeno-artifact.html').write_text(art)
 print('index.html', os.path.getsize(root/'index.html')//1024, 'KB |', len(imgs), 'images', len(vids), 'videos |', 'artifact', os.path.getsize(out/'halapeno-artifact.html')//1024, 'KB')

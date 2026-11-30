@@ -1,6 +1,6 @@
 # halapenohomes.com
 
-Static site for Halapeno Homes — curated coliving, Ahmedabad. Served by GitHub Pages from the `main` branch root; custom domain in `CNAME`.
+Static site for Halapeno Homes, curated coliving in Ahmedabad. Served by GitHub Pages from the `main` branch root; custom domain in `CNAME`.
 
 ## Layout
 - `index.html` — the built page (do not hand-edit; regenerate from `src/`)
