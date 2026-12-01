@@ -11,7 +11,7 @@
  * the Clicks tab so you can see interest even before someone fills the form.
  */
 
-const NOTIFY_EMAIL = "";            // where lead alerts go; empty = the Sheet owner's address
+const NOTIFY_EMAIL = "mananbshah1@gmail.com";            // where lead alerts go; empty = the Sheet owner's address
 const LEADS_SHEET  = "Leads";
 const CLICKS_SHEET = "Clicks";
 
@@ -44,13 +44,13 @@ function doPost(e) {
     const phone = String(d.phone || "").trim().slice(0, 40);
     if (!phone) return out_({ ok: false, error: "no phone" });
     const sheet = sheet_(ss, LEADS_SHEET, LEAD_HEADERS);
-    sheet.appendRow([when, name, phone, d.how || "", "New", "", d.page || "", d.referrer || "", d.utm_source || "", d.utm_medium || "", d.utm_campaign || "", device]);
+    sheet.appendRow([when, txt_(name), txt_(phone), txt_(d.how), "New", "", txt_(d.page), txt_(d.referrer), txt_(d.utm_source), txt_(d.utm_medium), txt_(d.utm_campaign), device]);
     notify_(name, phone, d.how || "", d.page || "", ss.getUrl());
     return out_({ ok: true });
   }
 
   const sheet = sheet_(ss, CLICKS_SHEET, CLICK_HEADERS);
-  sheet.appendRow([when, d.event || d.type || "", d.label || d.how || "", d.page || "", d.referrer || "", d.utm_source || "", d.utm_campaign || ""]);
+  sheet.appendRow([when, txt_(d.event || d.type), txt_(d.label || d.how), txt_(d.page), txt_(d.referrer), txt_(d.utm_source), txt_(d.utm_campaign)]);
   return out_({ ok: true });
 }
 
@@ -84,6 +84,12 @@ function sheet_(ss, name, headers) {
     s.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#eadccc").setFontColor("#543e2c");
   }
   return s;
+}
+
+/** Store as plain text: "+91 …" would otherwise be read as a formula (#ERROR!), and "=…" could inject one. */
+function txt_(v) {
+  const s = String(v == null ? "" : v).slice(0, 500);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
 function out_(obj) {
