@@ -153,14 +153,6 @@
   .ggrid .vid video{display:block;height:100%;width:auto;max-width:100%;background:var(--ground)}
   .ggrid .vid.wide{grid-column:1/-1;aspect-ratio:16/9;max-height:80vh}
   .ggrid .vid.wide video{width:100%;height:100%;object-fit:contain}
-  .ggrid .more{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:22px;border-radius:16px;border:1px solid var(--hair-2);background:rgba(124,113,78,.35);transition:background .3s}
-  .ggrid .more.band{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:flex-end;gap:24px;padding:28px}
-  .ggrid .more.band .lbl{align-self:flex-start}
-  .ggrid .more.band b{flex:1;max-width:none}
-  .ggrid .more:hover{background:rgba(124,113,78,.6)}
-  .ggrid .more b{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);max-width:14ch}
-  .ggrid .more b .script{font-size:1.2em;color:var(--acc-2)}
-  .ggrid .more .go{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600}
   .ggrid figcaption{position:absolute;left:14px;bottom:12px;padding:7px 12px;border-radius:999px;background:rgba(84,62,44,.7);color:var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
 
   /* ===== INCLUDED / AT ACTUALS ===== */
@@ -248,11 +240,10 @@
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
     .ggrid{grid-template-columns:1fr 1fr}
-    .ggrid .vid,.ggrid .more.band{grid-column:1/-1}
+    .ggrid .vid{grid-column:1/-1}
     .ggrid .vid{aspect-ratio:9/16;max-height:82vh}
     .ggrid .vid video{width:100%;height:100%;object-fit:contain}
-    .ggrid .more.band{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
-    .row{grid-template-columns:110px 1fr auto;gap:16px}
+      .row{grid-template-columns:110px 1fr auto;gap:16px}
     .fold .idx{top:40px;font-size:38vw}
     .orb{right:-30vw;width:70vw;opacity:.32}
   }
@@ -345,7 +336,6 @@
       <figure class="rv d1"><img src="{{IMG:g-door.jpg}}" alt="The front door open onto the entrance" loading="lazy" decoding="async"><figcaption>The door</figcaption></figure>
       <figure class="rv d2"><img src="{{IMG:g-bed-day.jpg}}" alt="Bedroom with curtains drawn" loading="lazy" decoding="async"><figcaption>Curtains drawn</figcaption></figure>
       <figure class="rv"><img src="{{IMG:g-wardrobe-2.jpg}}" alt="Wardrobe wall with shelves" loading="lazy" decoding="async"><figcaption>Your side of the wardrobe</figcaption></figure>
-      <a class="more band rv d1" target="_blank" rel="noopener" data-community><span class="lbl">Not looking right now?</span><b>Join our WhatsApp <span class="script">community.</span></b><span class="go">For house dinners, openings and the odd plan →</span></a>
     </div>
   </div>
 </section>
@@ -416,7 +406,6 @@
       </div>
       <div class="acts rv d2">
         <a class="btn solid" target="_blank" rel="noopener" data-wa="Hi Halapeno Homes! I'd like to book a visit.">WhatsApp us</a>
-        <a class="btn" target="_blank" rel="noopener" data-community>Join our WhatsApp community</a>
         <a class="btn" id="mailBtn">Email</a>
       </div>
     </div>
@@ -445,7 +434,6 @@ const CONFIG = {
   ga4:     "G-KLZXEQQ9FF",                     // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" — empty = off
   clarity: "",                     // Microsoft Clarity project ID, e.g. "abcdefghij" — empty = off
   cloudflare: "",                  // Cloudflare Web Analytics token (32 hex chars) — empty = off
-  community: "",                   // WhatsApp community invite link (https://chat.whatsapp.com/…) — empty = "ask to be added" message to the number above
   homes: [
     { code: "HH·01", name: "S.G. Highway", area: "Ahmedabad" },
     { code: "HH·02", name: "Next home",    area: "Ahmedabad" },
@@ -485,7 +473,6 @@ const lead=d=>{
 
 /* ---- wiring ---- */
 $$("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa); a.addEventListener("click",()=>track("whatsapp_click",{label:a.textContent.trim()}));});
-$$("[data-community]").forEach(a=>{a.href=CONFIG.community||wa("Hi Halapeno Homes! I'm not looking for a home right now, but I'd like to join your WhatsApp community."); a.addEventListener("click",()=>track("community_click",{label:a.textContent.trim().slice(0,40)}));});
 $("#igFoot").href=`https://instagram.com/${CONFIG.instagram}`; $("#igFoot").addEventListener("click",()=>track("instagram_click"));
 $("#mailBtn").href=$("#mailFoot").href=`mailto:${CONFIG.email}`; [$("#mailBtn"),$("#mailFoot")].forEach(a=>a.addEventListener("click",()=>track("email_click")));
 $("#yr").textContent=new Date().getFullYear();
