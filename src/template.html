@@ -73,7 +73,7 @@
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  .stage .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(34px) saturate(1.05);opacity:.9}
+  .stage .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(44px) saturate(.75) brightness(.72);opacity:1}
   .stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;will-change:transform}
   .stage .duo{position:absolute;inset:0;background:linear-gradient(135deg,var(--olive),var(--tan));mix-blend-mode:overlay;opacity:0}
   .stage .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(84,62,44,.45) 100%)}
@@ -144,20 +144,19 @@
   .gallery .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
   .gallery h2{font-size:clamp(34px,4.6vw,64px)}
   .gallery h2 .script{font-size:1.2em;color:var(--acc-2)}
-  .gbody{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:18px;align-items:start}
-  .gbody.wide{grid-template-columns:1fr}
-  .gvideo{position:sticky;top:84px}
-  .gbody.wide .gvideo{position:static;margin-bottom:4px}
-  .gvideo video{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--ground)}
-  .gbody.wide .gvideo video{aspect-ratio:16/9;max-height:80vh;object-fit:contain;background:var(--ground)}
-  .ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .gbody.wide .ggrid{grid-template-columns:repeat(3,1fr)}
+  .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .ggrid figure{margin:0;border-radius:16px;overflow:hidden;background:var(--ground);position:relative}
   .ggrid img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .ggrid .art img{object-fit:contain;background:var(--ground)}
   .ggrid figure:hover img{transform:scale(1.03)}
+  .ggrid .vid{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+  .ggrid .vid video{display:block;height:100%;width:auto;max-width:100%;background:var(--ground)}
+  .ggrid .vid.wide{grid-column:1/-1;aspect-ratio:16/9;max-height:80vh}
+  .ggrid .vid.wide video{width:100%;height:100%;object-fit:contain}
   .ggrid .more{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:22px;border-radius:16px;border:1px solid var(--hair-2);background:rgba(124,113,78,.35);transition:background .3s}
+  .ggrid .more.wide{grid-column:span 2;aspect-ratio:auto}
   .ggrid .more:hover{background:rgba(124,113,78,.6)}
-  .ggrid .more b{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--cream)}
+  .ggrid .more b{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);max-width:14ch}
   .ggrid .more b .script{font-size:1.2em;color:var(--acc-2)}
   .ggrid .more .go{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600}
   .ggrid figcaption{position:absolute;left:14px;bottom:12px;padding:7px 12px;border-radius:999px;background:rgba(84,62,44,.7);color:var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
@@ -246,17 +245,19 @@
     .links{display:none}
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
-    .gbody,.gbody.wide{grid-template-columns:1fr}
-    .gvideo{position:static}
-    .gvideo video{max-height:none;width:auto;max-width:100%;margin:0 auto}
-    .ggrid,.gbody.wide .ggrid{grid-template-columns:1fr 1fr}
+    .ggrid{grid-template-columns:1fr 1fr}
+    .ggrid .art,.ggrid .vid,.ggrid .more.wide{grid-column:1/-1}
+    .ggrid .art img{aspect-ratio:auto}
+    .ggrid .vid{aspect-ratio:9/16;max-height:82vh}
+    .ggrid .vid video{width:100%;height:100%;object-fit:contain}
+    .ggrid .more.wide{aspect-ratio:auto;min-height:220px}
     .row{grid-template-columns:110px 1fr auto;gap:16px}
     .fold .idx{top:40px;font-size:38vw}
     .orb{right:-30vw;width:70vw;opacity:.32}
   }
   @media (max-width:640px){
     .incl{grid-template-columns:1fr}
-    .ggrid,.gbody.wide .ggrid{grid-template-columns:1fr 1fr;gap:10px}
+    .ggrid{grid-template-columns:1fr 1fr;gap:10px}
     .box-in .row{grid-template-columns:1fr auto}
     .box-in .row .lbl{grid-column:1/-1}
     .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:48;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(84,62,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hair)}
@@ -275,7 +276,7 @@
     <div class="links">
       <a href="#gallery">Gallery</a><a href="#missed">What's included</a><a href="#close">Contact</a>
     </div>
-    <a class="btn solid" id="navBook" href="#book">Book a viewing</a>
+    <a class="btn solid" id="navBook" href="#book">Book a visit</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -288,8 +289,8 @@
 <!-- ===== PORTAL HERO ===== -->
 <section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <img class="bg" src="{{IMG:cover.jpg}}" alt="" aria-hidden="true">
-      <img class="ph" id="ph" src="{{IMG:cover.jpg}}" alt="A Halapeno Homes living room, sketched in: three housemates on the sofa, the kitchen behind, a city view at the window" fetchpriority="high">
+    <img class="bg" src="{{IMG:hero-entrance.jpg}}" alt="" aria-hidden="true">
+      <img class="ph" id="ph" src="{{IMG:hero-entrance.jpg}}" alt="The entrance of a Halapeno Homes flat: a round mirror, a rack for your shoes, the front door open" fetchpriority="high">
     <div class="duo" id="duo"></div>
     <div class="veil"></div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
@@ -315,7 +316,7 @@
   <div class="wrap">
     <div>
       <span class="lbl acc rv">Our homes · Ahmedabad</span>
-      <h2 class="rv d1" style="margin-top:22px">After a long day, sometimes all you want is a little privacy, a moment of quiet, and a space that feels like <span class="script">yours.</span></h2>
+      <h2 class="rv d1" style="margin-top:22px">After a long day, all you want is a moment of quiet and a space that feels like <span class="script">yours.</span></h2>
       <a class="cta rv d2" href="#book">Come experience it yourself.</a>
     </div>
     <div class="deckwrap rv d1">
@@ -333,20 +334,18 @@
       <div><span class="lbl acc rv">Gallery</span><h2 class="rv d1" style="margin-top:20px">Have a <span class="script">look around.</span></h2></div>
       <span class="lbl rv d2" id="galNote">Full house walk-through · coming soon</span>
     </div>
-    <div class="gbody">
-    <div class="gvideo rv d1"><video id="galVid" src="{{VID:walk.mp4}}" poster="{{IMG:walk-poster.jpg}}" controls muted playsinline preload="metadata" aria-label="A walk through the home"></video></div>
     <div class="ggrid">
-      <figure class="rv"><img src="{{IMG:g-bed-night.jpg}}" alt="Bedroom at night with the cove lighting on" loading="lazy" decoding="async"><figcaption>The bedroom, lights on</figcaption></figure>
-      <figure class="rv d1"><img src="{{IMG:g-entrance-night.jpg}}" alt="The entrance at night, backlit mirror glowing" loading="lazy" decoding="async"><figcaption>The entrance</figcaption></figure>
-      <figure class="rv d2"><img src="{{IMG:g-dining.jpg}}" alt="Dining table for four with cane chairs" loading="lazy" decoding="async"><figcaption>Dining for four</figcaption></figure>
-      <figure class="rv"><img src="{{IMG:g-bed-window.jpg}}" alt="Bedroom by day with the city in the window" loading="lazy" decoding="async"><figcaption>The bedroom, by day</figcaption></figure>
-      <figure class="rv d1"><img src="{{IMG:g-wardrobe.jpg}}" alt="Wardrobe doors and floating shelves" loading="lazy" decoding="async"><figcaption>Wardrobes &amp; shelves</figcaption></figure>
-      <figure class="rv d2"><img src="{{IMG:g-door.jpg}}" alt="The front door open onto the lit entrance" loading="lazy" decoding="async"><figcaption>The door</figcaption></figure>
-      <figure class="rv"><img src="{{IMG:g-bed-day.jpg}}" alt="Bedroom with curtains drawn" loading="lazy" decoding="async"><figcaption>Curtains drawn</figcaption></figure>
-      <figure class="rv d1"><img src="{{IMG:g-entrance.jpg}}" alt="The entrance by day" loading="lazy" decoding="async"><figcaption>Shoes off, you're in</figcaption></figure>
-      <figure class="rv d2"><img src="{{IMG:g-wardrobe-2.jpg}}" alt="Wardrobe wall with shelves" loading="lazy" decoding="async"><figcaption>Your side of the wardrobe</figcaption></figure>
-      <a class="more rv" href="#book"><span class="lbl">The rest</span><b>See it for <span class="script">yourself.</span></b><span class="go">Book a viewing →</span></a>
-    </div>
+      <figure class="art rv"><img src="{{IMG:cover.jpg}}" alt="The living room, sketched in: a sofa, centre table and rug, three housemates, the kitchen behind and the city at the window" loading="eager" decoding="async"><figcaption>The living room, as it will be</figcaption></figure>
+      <figure class="vid rv d1" id="galWrap"><video id="galVid" src="{{VID:walk.mp4}}" poster="{{IMG:walk-poster.jpg}}" controls muted playsinline preload="metadata" aria-label="A walk through the home"></video></figure>
+      <figure class="rv d2"><img src="{{IMG:g-bed-night.jpg}}" alt="Bedroom at night with the lights on" loading="lazy" decoding="async"><figcaption>The bedroom, lights on</figcaption></figure>
+      <figure class="rv"><img src="{{IMG:g-dining.jpg}}" alt="Dining table with cane chairs" loading="lazy" decoding="async"><figcaption>Dining</figcaption></figure>
+      <figure class="rv d1"><img src="{{IMG:g-bed-window.jpg}}" alt="Bedroom by day with the city in the window" loading="lazy" decoding="async"><figcaption>The bedroom, by day</figcaption></figure>
+      <figure class="rv d2"><img src="{{IMG:g-wardrobe.jpg}}" alt="Wardrobe doors and open shelves" loading="lazy" decoding="async"><figcaption>Wardrobe &amp; open shelves</figcaption></figure>
+      <figure class="rv"><img src="{{IMG:g-entrance.jpg}}" alt="The entrance by day, with the round mirror and shoe rack" loading="lazy" decoding="async"><figcaption>The entrance</figcaption></figure>
+      <figure class="rv d1"><img src="{{IMG:g-door.jpg}}" alt="The front door open onto the entrance" loading="lazy" decoding="async"><figcaption>The door</figcaption></figure>
+      <figure class="rv d2"><img src="{{IMG:g-bed-day.jpg}}" alt="Bedroom with curtains drawn" loading="lazy" decoding="async"><figcaption>Curtains drawn</figcaption></figure>
+      <figure class="rv"><img src="{{IMG:g-wardrobe-2.jpg}}" alt="Wardrobe wall with shelves" loading="lazy" decoding="async"><figcaption>Your side of the wardrobe</figcaption></figure>
+      <a class="more wide rv d1" target="_blank" rel="noopener" data-community><span class="lbl">Not looking right now?</span><b>Join our WhatsApp <span class="script">community.</span></b><span class="go">For house dinners, openings and the odd plan →</span></a>
     </div>
   </div>
 </section>
@@ -363,41 +362,42 @@
         <summary><span>What's included</span><i>+</i></summary>
         <div class="box-in">
     <div class="row"><span class="lbl acc">Curfew</span><span class="name">None. You're an adult.</span><span class="cnt">come &amp; go freely</span></div>
-    <div class="row"><span class="lbl acc">Housemates</span><span class="name">Handpicked &amp; verified</span><span class="cnt"><b>4</b> per flat</span></div>
-    <div class="row"><span class="lbl acc">Rooms</span><span class="name">Two bedrooms, bath attached</span><span class="cnt"><b>2</b> + <b>2</b></span></div>
-    <div class="row"><span class="lbl acc">Living</span><span class="name">A projector wall</span><span class="cnt">wall-sized</span></div>
-    <div class="row"><span class="lbl acc">Society</span><span class="name">Gated society, pool &amp; gym</span><span class="cnt">clubhouse access</span></div>
+    <div class="row"><span class="lbl acc">Housemates</span><span class="name">Handpicked &amp; verified</span><span class="cnt">every one of them</span></div>
+    <div class="row"><span class="lbl acc">Rooms</span><span class="name">Two rooms with attached bathrooms, a full kitchen and a utility room</span><span class="cnt"></span></div>
+    <div class="row"><span class="lbl acc">Your room</span><span class="name">A wardrobe each, open shelves, a vanity and drawers</span><span class="cnt"></span></div>
+    <div class="row"><span class="lbl acc">Living</span><span class="name">Sofa, centre table &amp; TV unit</span><span class="cnt"></span></div>
+    <div class="row"><span class="lbl acc">Society</span><span class="name">Gated, off S.G. Highway — pool, gym and a multipurpose court</span><span class="cnt"></span></div>
     <div class="row"><span class="lbl acc">Security</span><span class="name">Biometric lock &amp; CCTV</span><span class="cnt"><b>24</b>×7</span></div>
-    <div class="row"><span class="lbl acc">Included</span><span class="name">Housekeeping &amp; Wi-Fi</span><span class="cnt">in the rent</span></div>
+    <div class="row"><span class="lbl acc">Included</span><span class="name">Housekeeping, Wi-Fi &amp; gas</span><span class="cnt">in the rent</span></div>
     <div class="row"><span class="lbl acc">Pricing</span><span class="name">A predefined contract, <span class="script">no surprises.</span></span><span class="cnt"><b>0</b> surprise increments</span></div>
     <div class="incl">
       <div><h3>In the rent<small>What the monthly charge covers</small></h3><ul>
-        <li>A furnished bed or room, with wardrobe and shelf space</li>
+        <li>A furnished room: wardrobe, open shelves, vanity and drawers</li>
         <li>High-speed Wi-Fi</li>
+        <li>Gas for the kitchen</li>
         <li>Housekeeping of the common areas</li>
         <li>Repairs and maintenance, coordinated for you</li>
         <li>Biometric-lock access and support</li>
-        <li>Society amenities <span>— pool, gym, courts, per society rules</span></li>
+        <li>Society amenities <span>— pool, gym, multipurpose court, per society rules</span></li>
       </ul></div>
       <div><h3>Paid at actuals<small>Not in the rent — we tell you before you sign</small></h3><ul>
         <li class="no">Your share of the electricity bill</li>
-        <li class="no">LPG, and a cook or house-help if you want one</li>
-        <li class="no">Society move-in charges, where the society asks</li>
+        <li class="no">Cook and groceries</li>
         <li class="no">A refundable security deposit, returned after move-out inspection</li>
       </ul></div>
     </div>
         </div>
       </details>
       <div class="box form rv d3" id="book">
-        <div class="box-h">Book a viewing</div>
+        <div class="box-h">Book a visit</div>
         <form id="viewForm" autocomplete="on">
           <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
           <label>Your name<input name="name" required placeholder="So we know who we're talking to"></label>
           <label>Phone or WhatsApp number<input name="phone" type="tel" required inputmode="tel" placeholder="+91"></label>
           <label>How would you like to see it?
             <select name="how"><option>In person</option><option>On a live video call</option><option>Send me the walk-through video</option></select></label>
-          <button class="btn solid" type="submit">Book a viewing</button>
-          <p class="fine">Opens WhatsApp with your details filled in. Viewings are in person, on a live video call, or we send you the full walk-through video. We use your details only to arrange it.</p>
+          <button class="btn solid" type="submit">Book a visit</button>
+          <p class="fine">Opens WhatsApp with your details filled in. Visits are in person, on a live video call, or we send you the full walk-through video. We use your details only to arrange it.</p>
           <p class="fine ok" id="viewOk" hidden>Got it — we'll be in touch shortly. If WhatsApp didn't open, message us from the button below.</p>
         </form>
       </div>
@@ -416,6 +416,7 @@
       </div>
       <div class="acts rv d2">
         <a class="btn solid" target="_blank" rel="noopener" data-wa="Hi Halapeno Homes! I'd like to book a visit.">WhatsApp us</a>
+        <a class="btn" target="_blank" rel="noopener" data-community>Join our WhatsApp community</a>
         <a class="btn" id="mailBtn">Email</a>
       </div>
     </div>
@@ -428,7 +429,7 @@
 </section>
 </main>
 <div class="sticky" aria-hidden="false">
-  <a class="btn solid" href="#book">Book a viewing</a>
+  <a class="btn solid" href="#book">Book a visit</a>
   <a class="btn" href="#gallery">Gallery</a>
 </div>
 
@@ -444,6 +445,7 @@ const CONFIG = {
   ga4:     "G-KLZXEQQ9FF",                     // Google Analytics 4 Measurement ID, e.g. "G-ABC123XYZ" — empty = off
   clarity: "",                     // Microsoft Clarity project ID, e.g. "abcdefghij" — empty = off
   cloudflare: "",                  // Cloudflare Web Analytics token (32 hex chars) — empty = off
+  community: "",                   // WhatsApp community invite link (https://chat.whatsapp.com/…) — empty = "ask to be added" message to the number above
   homes: [
     { code: "HH·01", name: "S.G. Highway", area: "Ahmedabad" },
     { code: "HH·02", name: "Next home",    area: "Ahmedabad" },
@@ -459,7 +461,7 @@ if(!reduce) document.documentElement.classList.add("js-motion");
 const track=(name,params={})=>{
   try{ if(window.gtag) gtag("event",name,params); }catch(_){}
   try{ if(window.clarity) clarity("event",name); }catch(_){}
-  try{ if(CONFIG.leads && name!=="viewing_request") lead({type:"click",event:name,...params}); }catch(_){}
+  try{ if(CONFIG.leads && /_click$|^video_play$/.test(name)) lead({type:"click",event:name,...params}); }catch(_){}   // only real clicks go to the sheet
 };
 if(CONFIG.ga4){
   const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga4; document.head.appendChild(g);
@@ -483,6 +485,7 @@ const lead=d=>{
 
 /* ---- wiring ---- */
 $$("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa); a.addEventListener("click",()=>track("whatsapp_click",{label:a.textContent.trim()}));});
+$$("[data-community]").forEach(a=>{a.href=CONFIG.community||wa("Hi Halapeno Homes! I'm not looking for a home right now, but I'd like to join your WhatsApp community."); a.addEventListener("click",()=>track("community_click",{label:a.textContent.trim().slice(0,40)}));});
 $("#igFoot").href=`https://instagram.com/${CONFIG.instagram}`; $("#igFoot").addEventListener("click",()=>track("instagram_click"));
 $("#mailBtn").href=$("#mailFoot").href=`mailto:${CONFIG.email}`; [$("#mailBtn"),$("#mailFoot")].forEach(a=>a.addEventListener("click",()=>track("email_click")));
 $("#yr").textContent=new Date().getFullYear();
@@ -508,6 +511,7 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
     ph.style.transform=`scale(${1.03-.03*e})`; duo.style.opacity=(.18*e).toFixed(3);   // the cover is shown whole, uncropped; only a whisper of settle
     // the cover is bright: the wordmark goes cream → brown as the panels part, so it stays legible on the photo
     const k=Math.min(1,Math.max(0,(e-.25)/.45)); mark.style.color=`rgb(${Math.round(234-150*k)},${Math.round(220-158*k)},${Math.round(204-160*k)})`;
+    mark.style.textShadow=k>0?`0 0 ${Math.round(18*k)}px rgba(234,220,204,${(.85*k).toFixed(2)}), 0 0 ${Math.round(70*k)}px rgba(234,220,204,${(.55*k).toFixed(2)})`:"none";
     // dots travel to opposite corners
     dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
     // wordmark grows while tracking tightens; halves travel ~half their width to opposite edges
@@ -532,19 +536,34 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
 /* ---- gallery video: match the box to the film's real shape ---- */
 (function(){
   const v=$("#galVid"); if(!v) return;
-  const fit=()=>{ if(!v.videoWidth) return; v.style.aspectRatio=v.videoWidth+"/"+v.videoHeight; v.closest(".gbody").classList.toggle("wide",v.videoWidth>v.videoHeight); };
+  const fit=()=>{ if(!v.videoWidth) return; $("#galWrap").classList.toggle("wide",v.videoWidth>v.videoHeight); };
   v.addEventListener("loadedmetadata",fit); fit();
   v.addEventListener("play",()=>track("video_play"),{once:true});
 })();
 
-/* ---- book a viewing: name + number → WhatsApp, pre-filled ---- */
+/* ---- section tracking: which sections are seen, for how long, and where people leave ---- */
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  const t0=performance.now(), seen={}, live={}; let current="";
+  const secs=$$("section[id]");
+  const io=new IntersectionObserver(es=>{es.forEach(x=>{const id=x.target.id, now=performance.now();
+    if(x.isIntersecting){ live[id]=now; current=id; if(!seen[id]){seen[id]=1; track("section_view",{section:id,after_seconds:Math.round((now-t0)/1000)});} }
+    else if(live[id]){ const sec=Math.round((now-live[id])/1000); delete live[id]; if(sec>=1) track("section_time",{section:id,seconds:sec}); }
+  });},{threshold:.35});
+  secs.forEach(x=>io.observe(x));
+  const flush=()=>{ const now=performance.now(); Object.keys(live).forEach(id=>{const sec=Math.round((now-live[id])/1000); if(sec>=1) track("section_time",{section:id,seconds:sec});}); live.__done=1;
+    if(current && !flush.sent){ flush.sent=1; track("page_exit",{section:current,total_seconds:Math.round((now-t0)/1000)}); } };
+  addEventListener("pagehide",flush); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") flush(); });
+})();
+
+/* ---- book a visit: name + number → WhatsApp, pre-filled ---- */
 (function(){
   const f=$("#viewForm"); if(!f) return;
   f.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
     if(d.company) return;                                   // honeypot: bots fill the hidden field
     lead({type:"lead",name:d.name,phone:d.phone,how:d.how});
-    track("viewing_request",{how:d.how});
-    const msg=`Hi Halapeno Homes! I'd like to book a viewing.\nName: ${d.name}\nNumber: ${d.phone}\nPreferred: ${d.how}`;
+    track("visit_request",{how:d.how});
+    const msg=`Hi Halapeno Homes! I'd like to book a visit.\nName: ${d.name}\nNumber: ${d.phone}\nPreferred: ${d.how}`;
     window.open(wa(msg),"_blank","noopener");
     $("#viewOk").hidden=false; f.querySelector("button").textContent="Request sent";});
 })();
@@ -557,14 +576,14 @@ if(!reduce){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersec
   const el=$("#deck"), dots=$("#dots"), hint=$("#hint");
   const home=CONFIG.homes[0];
   const CARDS=[
-    {img:"{{IMG:sq-bed-night.jpg}}", code:home.code+" · 01", t:"The bedroom, lights on", s:"Cove lighting, two beds, drawers under the window"},
-    {img:"{{IMG:sq-entrance.jpg}}", code:home.code+" · 02", t:"The entrance", s:"A backlit mirror and a place for your shoes"},
-    {img:"{{IMG:sq-bed-day.jpg}}", code:home.code+" · 03", t:"The bedroom, by day", s:"Curtains drawn, AC on, your side of the room"},
-    {type:true, code:home.code+" · 04", h:'Two rooms.<br>Four <span class="script">people.</span>', p:"Two bedrooms with attached bathrooms, a full kitchen and a utility room with a washing machine.", tags:["Two bedrooms","Two bathrooms","Kitchen","Utility"], plan:true},
-    {img:"{{IMG:sq-dining.jpg}}", code:home.code+" · 05", t:"Dining for four", s:"House dinners and long conversations"},
-    {img:"{{IMG:sq-wardrobe.jpg}}", code:home.code+" · 06", t:"Wardrobes & shelves", s:"A full wardrobe each, plus open shelves"},
-    {img:"{{IMG:sq-living.jpg}}", code:home.code+" · 07", t:"The living room", s:"Finishing now — this is the design"},
-    {type:true, code:home.code+" · 08", h:"A gated society", p:"Off S.G. Highway, with 24×7 security. Your backyard has a pool.", tags:["Pool","Gym","Badminton","Basketball","Movie hall","Library lounge","24×7 security"]},
+    {img:"{{IMG:sq-bed-night.jpg}}", code:home.code+" · 01", t:"The bedroom, lights on", s:"Quiet, warm, yours"},
+    {img:"{{IMG:sq-entrance.jpg}}", code:home.code+" · 02", t:"The entrance", s:"Shoes off, you're home"},
+    {img:"{{IMG:sq-bed-day.jpg}}", code:home.code+" · 03", t:"The bedroom, by day", s:"Your side of the room"},
+    {type:true, code:home.code+" · 04", h:'Two rooms,<br>attached <span class="script">baths.</span>', p:"Two rooms with attached bathrooms, a full kitchen and a utility room.", tags:["Attached bathrooms","Full kitchen","Utility room"], plan:true},
+    {img:"{{IMG:sq-dining.jpg}}", code:home.code+" · 05", t:"Dining", s:"House dinners and long conversations"},
+    {img:"{{IMG:sq-wardrobe.jpg}}", code:home.code+" · 06", t:"Wardrobes & shelves", s:"A wardrobe each, open shelves, a vanity and drawers"},
+    {img:"{{IMG:sq-cover.jpg}}", code:home.code+" · 07", t:"The living room", s:"Sofa, centre table and a TV unit — the design"},
+    {type:true, code:home.code+" · 08", h:"A gated society", p:"Off S.G. Highway, with 24×7 security. Your backyard has a pool.", tags:["Pool","Gym","Multipurpose court","24×7 security"]},
     {type:true, code:CONFIG.homes[1].code, h:'Next home,<br><span class="script">Ahmedabad.</span>', p:"Same rules, same care, a different address. Join the waitlist and be the first to see it.", tags:["Waitlist open","Ahmedabad"], cta:true},
   ];
   const planSvg=`<svg viewBox="0 0 400 150" aria-hidden="true" fill="none" stroke="rgba(234,220,204,.6)" stroke-width="2"><rect x="8" y="20" width="80" height="90"/><rect x="96" y="20" width="36" height="60"/><rect x="140" y="8" width="108" height="130"/><rect x="256" y="0" width="44" height="112"/><rect x="308" y="20" width="84" height="96"/><rect x="18" y="30" width="26" height="46" rx="3"/><rect x="52" y="30" width="26" height="46" rx="3"/><rect x="320" y="30" width="26" height="46" rx="3"/><rect x="356" y="30" width="26" height="46" rx="3"/><rect x="150" y="18" width="60" height="18" rx="4"/><rect x="150" y="36" width="18" height="50" rx="4"/><circle cx="194" cy="105" r="16"/><line x1="240" y1="30" x2="240" y2="110" stroke="#9d8164" stroke-width="4"/></svg>`;

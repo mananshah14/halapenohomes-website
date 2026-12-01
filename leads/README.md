@@ -38,7 +38,9 @@ Email quota on a free Gmail is 100 alerts/day — far more than needed.
 2. Platform **Web**, URL `https://halapenohomes.com`, stream name "Website".
 3. Copy the **Measurement ID** (`G-…`) into `CONFIG.ga4`, rebuild, push.
 
-The site sends these events automatically: `whatsapp_click` (with the button's label), `viewing_request` (with how), `video_play`, `instagram_click`, `email_click`. In GA4 → Admin → Events, toggle `viewing_request` and `whatsapp_click` as **key events** to see conversions on the dashboard. Realtime shows visitors within a minute of going live.
+The site sends these events automatically: `whatsapp_click` (with the button's label), `community_click`, `visit_request` (with how), `video_play`, `instagram_click`, `email_click` — and, for reading engagement, `section_view` (section, after_seconds since the page opened), `section_time` (section, seconds it stayed on screen) and `page_exit` (the section on screen when the visitor left, total_seconds).
+
+**To see time per section and where people drop off** (one-time setup, GA4 → Admin → Custom definitions): add a custom dimension `section` (event-scoped, event parameter `section`) and custom metrics `seconds` and `total_seconds`. After 24 h, Explore → Free form: rows = `section`, values = event count for `section_view` (how many reach each section) and average `seconds` for `section_time` (how long they stay); `page_exit` by `section` shows where visitors disengage. Sections, top to bottom: portal (hero) · fold (opening line) · homes (deck) · gallery · missed (what's included + form) · close. In GA4 → Admin → Events, toggle `visit_request` and `whatsapp_click` as **key events** to see conversions on the dashboard. Realtime shows visitors within a minute of going live.
 
 ## 3. Microsoft Clarity — heatmaps and session recordings (2 minutes)
 
@@ -46,7 +48,7 @@ The site sends these events automatically: `whatsapp_click` (with the button's l
 2. Setup → **Install tracking code manually** → copy only the project ID (the short string in `clarity.ms/tag/XXXXXXXXXX`).
 3. Paste it into `CONFIG.clarity`, rebuild, push.
 
-Clarity shows scroll depth on the hero, which deck cards people stop on, rage-clicks, and full recordings of visits. The same custom events (`viewing_request` etc.) appear there as filters.
+Clarity shows scroll depth on the hero, which deck cards people stop on, rage-clicks, and full recordings of visits. The same custom events (`visit_request` etc.) appear there as filters.
 
 ## 4. Cloudflare Web Analytics — cookie-free, you already have the account (2 minutes)
 
