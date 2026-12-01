@@ -78,10 +78,10 @@
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  .stage .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(44px) saturate(.75) brightness(.72);opacity:1}
+  .stage .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(40px) saturate(1.02);opacity:.95}
   .stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;will-change:transform}
-  .stage .duo{position:absolute;inset:0;background:linear-gradient(135deg,var(--olive),var(--tan));mix-blend-mode:overlay;opacity:0}
-  .stage .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(84,62,44,.45) 100%)}
+  .stage .duo{display:none}   /* the cover is shown exactly as supplied: no wash */
+  .stage .veil{display:none}  /* no vignette either */
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
   .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
@@ -159,7 +159,9 @@
   .ggrid .vid.wide{grid-column:1/-1;aspect-ratio:16/9;max-height:80vh}
   .ggrid .vid.wide video{width:100%;height:100%;object-fit:contain}
   .ggrid .more{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:22px;border-radius:16px;border:1px solid var(--hair-2);background:rgba(124,113,78,.35);transition:background .3s}
-  .ggrid .more.wide{grid-column:span 2;aspect-ratio:auto}
+  .ggrid .more.band{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:flex-end;gap:24px;padding:28px}
+  .ggrid .more.band .lbl{align-self:flex-start}
+  .ggrid .more.band b{flex:1;max-width:none}
   .ggrid .more:hover{background:rgba(124,113,78,.6)}
   .ggrid .more b{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;color:var(--cream);max-width:14ch}
   .ggrid .more b .script{font-size:1.2em;color:var(--acc-2)}
@@ -251,11 +253,10 @@
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
     .ggrid{grid-template-columns:1fr 1fr}
-    .ggrid .art,.ggrid .vid,.ggrid .more.wide{grid-column:1/-1}
-    .ggrid .art img{aspect-ratio:auto}
+    .ggrid .vid,.ggrid .more.band{grid-column:1/-1}
     .ggrid .vid{aspect-ratio:9/16;max-height:82vh}
     .ggrid .vid video{width:100%;height:100%;object-fit:contain}
-    .ggrid .more.wide{aspect-ratio:auto;min-height:220px}
+    .ggrid .more.band{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
     .row{grid-template-columns:110px 1fr auto;gap:16px}
     .fold .idx{top:40px;font-size:38vw}
     .orb{right:-30vw;width:70vw;opacity:.32}
@@ -296,8 +297,8 @@
 <!-- ===== PORTAL HERO ===== -->
 <section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <img class="bg" src="assets/hero-entrance.jpg" alt="" aria-hidden="true">
-      <img class="ph" id="ph" src="assets/hero-entrance.jpg" alt="The entrance of a Halapeno Homes flat: a round mirror, a rack for your shoes, the front door open" fetchpriority="high">
+    <img class="bg" src="assets/cover.jpg" alt="" aria-hidden="true">
+      <img class="ph" id="ph" src="assets/cover.jpg" alt="A Halapeno Homes living room, sketched in: three housemates on the sofa, the kitchen behind, a city view at the window" fetchpriority="high">
     <div class="duo" id="duo"></div>
     <div class="veil"></div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
@@ -342,7 +343,6 @@
       <span class="lbl rv d2" id="galNote">Full house walk-through · coming soon</span>
     </div>
     <div class="ggrid">
-      <figure class="art rv"><img src="assets/cover.jpg" alt="The living room, sketched in: a sofa, centre table and rug, three housemates, the kitchen behind and the city at the window" loading="eager" decoding="async"><figcaption>The living room, as it will be</figcaption></figure>
       <figure class="vid rv d1" id="galWrap"><video id="galVid" src="assets/walk.mp4" poster="assets/walk-poster.jpg" controls muted playsinline preload="metadata" aria-label="A walk through the home"></video></figure>
       <figure class="rv d2"><img src="assets/g-bed-night.jpg" alt="Bedroom at night with the lights on" loading="lazy" decoding="async"><figcaption>The bedroom, lights on</figcaption></figure>
       <figure class="rv"><img src="assets/g-dining.jpg" alt="Dining table with cane chairs" loading="lazy" decoding="async"><figcaption>Dining</figcaption></figure>
@@ -352,7 +352,7 @@
       <figure class="rv d1"><img src="assets/g-door.jpg" alt="The front door open onto the entrance" loading="lazy" decoding="async"><figcaption>The door</figcaption></figure>
       <figure class="rv d2"><img src="assets/g-bed-day.jpg" alt="Bedroom with curtains drawn" loading="lazy" decoding="async"><figcaption>Curtains drawn</figcaption></figure>
       <figure class="rv"><img src="assets/g-wardrobe-2.jpg" alt="Wardrobe wall with shelves" loading="lazy" decoding="async"><figcaption>Your side of the wardrobe</figcaption></figure>
-      <a class="more wide rv d1" target="_blank" rel="noopener" data-community><span class="lbl">Not looking right now?</span><b>Join our WhatsApp <span class="script">community.</span></b><span class="go">For house dinners, openings and the odd plan →</span></a>
+      <a class="more band rv d1" target="_blank" rel="noopener" data-community><span class="lbl">Not looking right now?</span><b>Join our WhatsApp <span class="script">community.</span></b><span class="go">For house dinners, openings and the odd plan →</span></a>
     </div>
   </div>
 </section>
@@ -515,7 +515,7 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
     // panels clear the frame entirely
     pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
     // image settles, duotone rises
-    ph.style.transform=`scale(${1.03-.03*e})`; duo.style.opacity=(.18*e).toFixed(3);   // the cover is shown whole, uncropped; only a whisper of settle
+    // the cover stays exactly as supplied: whole, no zoom, no wash
     // the cover is bright: the wordmark goes cream → brown as the panels part, so it stays legible on the photo
     const k=Math.min(1,Math.max(0,(e-.25)/.45)); mark.style.color=`rgb(${Math.round(234-150*k)},${Math.round(220-158*k)},${Math.round(204-160*k)})`;
     mark.style.textShadow=k>0?`0 0 ${Math.round(18*k)}px rgba(234,220,204,${(.85*k).toFixed(2)}), 0 0 ${Math.round(70*k)}px rgba(234,220,204,${(.55*k).toFixed(2)})`:"none";
@@ -589,7 +589,7 @@ if(!reduce){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersec
     {type:true, code:home.code+" · 04", h:'Two rooms,<br>attached <span class="script">baths.</span>', p:"Two rooms with attached bathrooms, a full kitchen and a utility room.", tags:["Attached bathrooms","Full kitchen","Utility room"], plan:true},
     {img:"assets/sq-dining.jpg", code:home.code+" · 05", t:"Dining", s:"House dinners and long conversations"},
     {img:"assets/sq-wardrobe.jpg", code:home.code+" · 06", t:"Wardrobes & shelves", s:"A wardrobe each, open shelves, a vanity and drawers"},
-    {img:"assets/sq-cover.jpg", code:home.code+" · 07", t:"The living room", s:"Sofa, centre table and a TV unit — the design"},
+    {type:true, code:home.code+" · 07", h:'The living <span class="script">room.</span>', p:"A sofa, a centre table and a TV unit — the room everyone drifts to after dinner.", tags:["Sofa","Centre table","TV unit"]},
     {type:true, code:home.code+" · 08", h:"A gated society", p:"Off S.G. Highway, with 24×7 security. Your backyard has a pool.", tags:["Pool","Gym","Multipurpose court","24×7 security"]},
     {type:true, code:CONFIG.homes[1].code, h:'Next home,<br><span class="script">Ahmedabad.</span>', p:"Same rules, same care, a different address. Join the waitlist and be the first to see it.", tags:["Waitlist open","Ahmedabad"], cta:true},
   ];
