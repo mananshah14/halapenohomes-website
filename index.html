@@ -78,9 +78,9 @@
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  .stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.18);will-change:transform}
+  .stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.18);will-change:transform}
   .stage .duo{position:absolute;inset:0;background:linear-gradient(135deg,var(--olive),var(--tan));mix-blend-mode:overlay;opacity:0}
-  .stage .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(84,62,44,.75) 100%)}
+  .stage .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(84,62,44,.45) 100%)}
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
   .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
@@ -247,6 +247,7 @@
 
   @media (max-width:960px){
     .portal{height:150svh}
+    .stage .ph{top:58px;height:calc(100% - 58px);object-position:50% 0}   /* the cover's full height sits under the nav on phones */
     .links{display:none}
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
@@ -294,7 +295,7 @@
 <!-- ===== PORTAL HERO ===== -->
 <section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <img class="ph" id="ph" src="assets/living-after-hero.jpg" alt="A Halapeno Homes living room at night — ambient lighting, sofa and bean bag" fetchpriority="high">
+    <img class="ph" id="ph" src="assets/cover.jpg" alt="A Halapeno Homes living room, sketched in: three housemates on the sofa, the kitchen behind, a city view at the window" fetchpriority="high">
     <div class="duo" id="duo"></div>
     <div class="veil"></div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
@@ -510,13 +511,15 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
     // panels clear the frame entirely
     pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
     // image settles, duotone rises
-    ph.style.transform=`scale(${1.18-.18*e})`; duo.style.opacity=(.38*e).toFixed(3);
+    ph.style.transform=`scale(${1.18-.18*e})`; duo.style.opacity=(.22*e).toFixed(3);
+    // the cover is bright: the wordmark goes cream → brown as the panels part, so it stays legible on the photo
+    const k=Math.min(1,Math.max(0,(e-.25)/.45)); mark.style.color=`rgb(${Math.round(234-150*k)},${Math.round(220-158*k)},${Math.round(204-160*k)})`;
     // dots travel to opposite corners
     dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
     // wordmark grows while tracking tightens; halves travel ~half their width to opposite edges
     // grow + tighten together; cap the scale so the open title still fits the viewport
     const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.34,(innerWidth-2*pad)/T)), s=1+(sMax-1)*e;
-    mark.style.transform=`translateY(-50%) scale(${s})`; mark.style.letterSpacing=(-.02-.04*e)+"em";
+    mark.style.transform=`translateY(calc(-50% - ${(e*8).toFixed(2)}vh)) scale(${s})`;   // drifts up a little so the open title sits above the sofa mark.style.letterSpacing=(-.02-.04*e)+"em";
     // halves travel outward until their outer edges reach the page padding
     const room=Math.max(0,(innerWidth/2-pad)-(T/2)*s)/s;           // px of travel available inside the scaled title
     const tx=Math.min(room, w1.offsetWidth*.5)*e;                   // ≈ half their own width, never past the edge
