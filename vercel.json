@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/ig",     "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=profile", "permanent": false },
+    { "source": "/story",  "destination": "/?utm_source=instagram&utm_medium=story&utm_campaign=story", "permanent": false },
+    { "source": "/wa",     "destination": "/?utm_source=whatsapp&utm_medium=share&utm_campaign=whatsapp", "permanent": false },
+    { "source": "/qr",     "destination": "/?utm_source=qr&utm_medium=print&utm_campaign=flyer", "permanent": false },
+    { "source": "/google", "destination": "/?utm_source=google&utm_medium=business_profile&utm_campaign=gbp", "permanent": false }
+  ]
+}
