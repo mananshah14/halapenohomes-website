@@ -1,9 +1,59 @@
 {
   "redirects": [
-    { "source": "/ig",     "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=profile", "permanent": false },
-    { "source": "/story",  "destination": "/?utm_source=instagram&utm_medium=story&utm_campaign=story", "permanent": false },
-    { "source": "/wa",     "destination": "/?utm_source=whatsapp&utm_medium=share&utm_campaign=whatsapp", "permanent": false },
-    { "source": "/qr",     "destination": "/?utm_source=qr&utm_medium=print&utm_campaign=flyer", "permanent": false },
-    { "source": "/google", "destination": "/?utm_source=google&utm_medium=business_profile&utm_campaign=gbp", "permanent": false }
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_medium=bio&utm_campaign=profile",
+      "permanent": false
+    },
+    {
+      "source": "/story",
+      "destination": "/?utm_source=instagram&utm_medium=story&utm_campaign=story",
+      "permanent": false
+    },
+    {
+      "source": "/wa",
+      "destination": "/?utm_source=whatsapp&utm_medium=share&utm_campaign=whatsapp",
+      "permanent": false
+    },
+    {
+      "source": "/qr",
+      "destination": "/?utm_source=qr&utm_medium=print&utm_campaign=flyer",
+      "permanent": false
+    },
+    {
+      "source": "/google",
+      "destination": "/?utm_source=google&utm_medium=business_profile&utm_campaign=gbp",
+      "permanent": false
+    },
+    {
+      "source": "/nb",
+      "destination": "/?utm_source=nobroker&utm_medium=listing&utm_campaign=pg_listing",
+      "permanent": false
+    },
+    {
+      "source": "/housing",
+      "destination": "/?utm_source=housing&utm_medium=listing&utm_campaign=pg_listing",
+      "permanent": false
+    },
+    {
+      "source": "/99",
+      "destination": "/?utm_source=99acres&utm_medium=listing&utm_campaign=pg_listing",
+      "permanent": false
+    },
+    {
+      "source": "/fbm",
+      "destination": "/?utm_source=facebook&utm_medium=marketplace&utm_campaign=fb_marketplace",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/?utm_source=facebook&utm_medium=group&utm_campaign=fb_groups",
+      "permanent": false
+    },
+    {
+      "source": "/reddit",
+      "destination": "/?utm_source=reddit&utm_medium=post&utm_campaign=r_ahmedabad",
+      "permanent": false
+    }
   ]
 }
