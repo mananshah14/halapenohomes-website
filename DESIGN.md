@@ -1,13 +1,15 @@
-# Halapeno Homes — design system (v14, "the quiet house")
+# Halapeno Homes — design system
+
+> Note (13 Dec 2026): the page ground is **olive**, always. The cream-page version described as v14 was rejected by the owner the same day; the colour table below is corrected, the rest still applies.
 
 The site is built from the brand deck's four colours and one typeface, and from one idea: each screen shows one photograph, one heading and one action, and leaves the empty space empty.
 
 ## Colour (brand deck only)
 | Role | Value | Use |
 |---|---|---|
-| Cream | `#eadccc` | Page ground; type on olive |
-| Olive | `#7c714e` | First and last screen, nav over the hero, labels, links, dots |
-| Brown | `#543e2c` | Type on cream, primary button, lightbox ground |
+| Olive | `#7c714e` | Page ground, nav, panels |
+| Cream | `#eadccc` | Type on olive, primary button |
+| Brown | `#543e2c` | Secondary ground (gallery, close), the wordmark over a bright photo, lightbox ground |
 | Tan | `#9d8164` | Hairlines and the wordmark's full stop only; never body text on cream (contrast) |
 
 Hairlines on cream: `rgba(84,62,44,.14)`; on olive: `rgba(234,220,204,.18)`. No gradients, no glass, no coloured shadows beyond the deck card's `rgba(84,62,44,.18)`.
