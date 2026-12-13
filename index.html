@@ -76,29 +76,26 @@
   .nav .btn{height:34px;padding:0 16px;font-size:10px}
 
   /* ===== PORTAL HERO ===== */
-  .hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--ground);isolation:isolate}
-  .stage{position:absolute;inset:0}
-  .hp img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:50% 55%;will-change:transform;display:block}
-  .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(84,62,44,.78) 0%,rgba(84,62,44,.38) 38%,rgba(84,62,44,0) 68%),linear-gradient(to right,rgba(84,62,44,.42),rgba(84,62,44,0) 55%)}
+  .portal{height:250vh;position:relative}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
+  /* behind the panels: two rows of whole room photos drifting past each other, with an olive band for the wordmark between them */
+  .rows{position:absolute;inset:0;z-index:1}
+  .row{position:absolute;left:0;right:0;overflow:hidden}
+  .row.top{top:0;height:38%}
+  .row.bot{bottom:0;height:38%}
+  .band{position:absolute;left:0;right:0;top:38%;height:24%;background:var(--ground);z-index:2}
+  .track{display:flex;height:100%;width:max-content;animation:drift 140s linear infinite;will-change:transform}
+  .row.bot .track{animation-direction:reverse;animation-duration:170s}
+  .rows:hover .track{animation-play-state:paused}
+  .row figure{height:100%;width:calc(var(--h,320px) * .75);flex:none;margin:0 10px 0 0;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--ground-2)}   /* --h = the row height in px, set by script, so every tile is exactly 3:4 */
+  .row figure img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes drift{to{transform:translate3d(-50%,0,0)}}
+  @media (prefers-reduced-motion:reduce){.track{animation:none}}
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
+  .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
   .mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;justify-content:center;gap:.22em;font-family:var(--display);font-weight:600;font-size:clamp(44px,8.6vw,136px);letter-spacing:-.02em;line-height:1;color:var(--ink);white-space:nowrap;will-change:transform,letter-spacing;pointer-events:none}
   .mark span{display:inline-block;will-change:transform}
-  .hero-copy{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(40px,9vh,88px);z-index:4;max-width:min(860px,92vw);color:var(--cream);opacity:0;transform:translateY(22px);will-change:transform,opacity}
-  .hero-copy .lbl{color:var(--ink)}
-  .hero-copy h2{font-size:clamp(44px,7vw,112px);line-height:.96;letter-spacing:-.03em;color:var(--cream);margin-top:18px;text-shadow:0 2px 24px rgba(84,62,44,.35)}
-  .hero-copy h2 .script{font-size:1.18em;color:var(--acc-2)}
-  .hero-copy p{margin-top:18px;font-size:clamp(15px,1.25vw,19px);color:var(--ink);max-width:46ch;line-height:1.55}
-  .hero-copy .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-  .hero-copy .btn.ghost{border-color:rgba(234,220,204,.55);color:var(--cream);background:rgba(84,62,44,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .hero-copy .btn.ghost:hover{background:rgba(84,62,44,.5)}
-  .hero-copy .btn.ghost i{font-style:normal;font-size:9px;margin-left:9px;color:var(--acc-2)}
-  html.open .hero-copy{opacity:1;transform:none;transition:opacity .9s ease .55s,transform .9s cubic-bezier(.22,1,.36,1) .55s}
-  html.open .panel{transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
-  html.open .panel.l{transform:translate3d(-115%,0,0)} html.open .panel.r{transform:translate3d(115%,0,0)}
-  html.open .mark{transition:transform 1.05s cubic-bezier(.76,0,.24,1),opacity .6s ease .35s;transform:translateY(calc(-50% - 34svh)) scale(.42);opacity:0;pointer-events:none}
-  html.no-intro .panel,html.no-intro .mark{display:none}
-  html.no-intro .hero-copy{opacity:1;transform:none}
   .meta{position:absolute;z-index:6;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2);white-space:nowrap}
   .meta.tl{left:clamp(20px,4vw,56px);top:calc(var(--nav) + 22px)}
   .meta.tr{right:clamp(20px,4vw,56px);top:calc(var(--nav) + 22px);text-align:right}
@@ -273,8 +270,7 @@
   .menu .lbl{margin-top:30px}
 
   @media (max-width:960px){
-    .hp img{object-position:62% 50%}
-    .hero-copy{bottom:clamp(36px,8vh,70px)}
+    .portal{height:150svh}
     .links{display:none}
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
@@ -302,10 +298,9 @@
     .row{grid-template-columns:1fr auto;padding:18px 0}
     .row .lbl{grid-column:1/-1}
     .mark{font-size:11.2vw}
-    .hero-copy{bottom:96px}   /* clear the fixed bar */
-    .hero-copy h2{font-size:clamp(38px,12vw,60px)}
-    .hero-copy .acts .solid{display:none}   /* the bar has Book a visit */
-    .scrim{background:linear-gradient(to top,rgba(84,62,44,.85) 0%,rgba(84,62,44,.45) 42%,rgba(84,62,44,0) 70%)}
+    .meta.tr,.meta.br{display:none}
+    .row figure{margin-right:6px}
+    .row.top{height:36%} .row.bot{height:36%} .band{top:36%;height:28%}
     .fold h2 .script{white-space:normal}
   }
 </style>
@@ -329,22 +324,18 @@
 <main id="top">
 
 <!-- ===== PORTAL HERO ===== -->
-<section class="hero" id="portal" aria-label="Halapeno Homes">
+<section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <picture class="hp">
-      <source media="(max-width:760px)" srcset="assets/n-living.jpg">
-      <img id="heroImg" src="assets/hero-living.jpg" alt="The Halapeno Homes living room: a beige sofa and two ottomans around a round wooden table, brown curtains, a tall window and the kitchen counter beyond" fetchpriority="high">
-    </picture>
-    <div class="scrim" aria-hidden="true"></div>
-    <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
-    <h1 class="mark" id="mark"><span id="w1">Halapeno</span><span id="w2">Homes</span></h1>
-    <div class="hero-copy" id="heroCopy">
-      <span class="lbl">Curated coliving · Ahmedabad</span>
-      <h2>Finally feels like <span class="script">ghar.</span></h2>
-      <p>Handpicked housemates. No curfew. Housekeeping, Wi-Fi and gas in the rent.</p>
-      <div class="acts"><a class="btn solid" href="#book">Book a visit</a><a class="btn ghost" href="#gallery" data-lb="video">Watch the walk-through<i>▶</i></a></div>
+    <div class="rows" aria-label="The rooms">
+      <div class="row top"><div class="track"><figure data-lb="n-living.jpg"><img src="assets/n-living.jpg" alt="The living room" fetchpriority="high" decoding="async"></figure><figure data-lb="n-bed-1.jpg"><img src="assets/n-bed-1.jpg" alt="The bedroom" fetchpriority="high" decoding="async"></figure><figure data-lb="n-kitchen.jpg"><img src="assets/n-kitchen.jpg" alt="The kitchen" fetchpriority="high" decoding="async"></figure><figure data-lb="n-dining.jpg"><img src="assets/n-dining.jpg" alt="Dining" loading="lazy" decoding="async"></figure><figure data-lb="n-bed-2.jpg"><img src="assets/n-bed-2.jpg" alt="The other bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living-evening.jpg"><img src="assets/n-living-evening.jpg" alt="Evenings in" loading="lazy" decoding="async"></figure><figure data-lb="n-wardrobe.jpg"><img src="assets/n-wardrobe.jpg" alt="Your wardrobe" loading="lazy" decoding="async"></figure><figure data-lb="n-bath.jpg"><img src="assets/n-bath.jpg" alt="Attached bathroom" loading="lazy" decoding="async"></figure></div></div>
+      <div class="band" aria-hidden="true"></div>
+      <div class="row bot"><div class="track"><figure data-lb="n-bed-2.jpg"><img src="assets/n-bed-2.jpg" alt="The other bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living-evening.jpg"><img src="assets/n-living-evening.jpg" alt="Evenings in" loading="lazy" decoding="async"></figure><figure data-lb="n-wardrobe.jpg"><img src="assets/n-wardrobe.jpg" alt="Your wardrobe" loading="lazy" decoding="async"></figure><figure data-lb="n-bath.jpg"><img src="assets/n-bath.jpg" alt="Attached bathroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living.jpg"><img src="assets/n-living.jpg" alt="The living room" loading="lazy" decoding="async"></figure><figure data-lb="n-bed-1.jpg"><img src="assets/n-bed-1.jpg" alt="The bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-kitchen.jpg"><img src="assets/n-kitchen.jpg" alt="The kitchen" loading="lazy" decoding="async"></figure><figure data-lb="n-dining.jpg"><img src="assets/n-dining.jpg" alt="Dining" loading="lazy" decoding="async"></figure></div></div>
     </div>
-    <div class="meta br" id="scrollCue">Scroll<span class="scr"></span></div>
+    <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
+    <i class="dot a" id="dotA"></i><i class="dot b" id="dotB"></i>
+    <h1 class="mark" id="mark"><span id="w1">Halapeno</span><span id="w2">Homes</span></h1>
+    <div class="meta tl">Ahmedabad</div>
+    <div class="meta br">Scroll to open<span class="scr"></span></div>
   </div>
 </section>
 
@@ -549,21 +540,30 @@ $("#yr").textContent=new Date().getFullYear();
 /* ---- nav ---- */
 const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $$("#menu a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
 
-/* ---- HERO: the panels part once on load; then the photo drifts slower than the page ---- */
-(function hero(){
-  const img=$("#heroImg"), copy=$("#heroCopy"), cue=$("#scrollCue"), nav=$("#nav");
-  let ticking=false, settled=false, started=false;
-  const start=()=>{ if(started) return; started=true; setTimeout(()=>{document.documentElement.classList.add("open"); setTimeout(()=>settled=true,1500);},380); };
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ document.documentElement.classList.add("no-intro"); settled=true; }
-  else { if(img.complete&&img.naturalWidth) start(); else { img.addEventListener("load",start,{once:true}); setTimeout(start,2500); } }   // the panels part once the photo behind them is ready
+/* ---- PORTAL: bound to scroll position (reversible). The panels part; the wordmark rises away; the rooms drift behind. ---- */
+(function portal(){
+  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), mark=$("#mark"), w1=$("#w1"), w2=$("#w2"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta");
+  const gapPx=()=>parseFloat(getComputedStyle(mark).columnGap||getComputedStyle(mark).gap)||0;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let ticking=false;
+  const size=()=>$$(".row").forEach(r=>r.style.setProperty("--h",r.clientHeight+"px"));
+  addEventListener("resize",size); size();
   function render(){
     ticking=false;
-    const y=Math.max(0,scrollY), h=innerHeight, p=Math.min(1,y/h);
-    img.style.transform=`translate3d(0,${(y*.18).toFixed(1)}px,0)`;
-    if(settled){ copy.style.transform=`translate3d(0,${(y*.10).toFixed(1)}px,0)`; copy.style.opacity=(1-p*1.4).toFixed(3); }
-    cue.style.opacity=(1-Math.min(1,p*3)).toFixed(3);
-    nav.style.background=`rgba(124,113,78,${.55+.3*Math.min(1,p*2)})`;
+    const vh=innerHeight, total=portal.offsetHeight-vh, y=Math.min(Math.max(-portal.getBoundingClientRect().top,0),total);
+    const p=total>0?y/total:0, e=ease(p);
+    pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
+    dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
+    // the wordmark grows a touch and tightens while its halves travel outward, inside the olive band (the original spec)
+    const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.08,(innerWidth-2*pad)/T)), sc=1+(sMax-1)*e;
+    mark.style.transform=`translateY(-50%) scale(${sc})`; mark.style.letterSpacing=(-.02-.04*e)+"em";
+    const room=Math.max(0,(innerWidth/2-pad)-(T/2)*sc)/sc, tx=Math.min(room,w1.offsetWidth*.5)*e;
+    w1.style.transform=`translate3d(${-tx}px,0,0)`; w2.style.transform=`translate3d(${tx}px,0,0)`;
+    metas.forEach(m=>m.style.opacity=(1-Math.min(1,p*2.2)).toFixed(3));
+    $("#nav").style.background=`rgba(124,113,78,${.55+.3*Math.min(1,p*2)})`;
   }
+  // second copy of each row so the drift loops without a seam
+  $$(".row .track").forEach(track=>[...track.children].forEach(f=>{const c=f.cloneNode(true); c.setAttribute("aria-hidden","true"); c.querySelector("img").alt=""; c.querySelector("img").loading="lazy"; c.querySelector("img").removeAttribute("fetchpriority"); track.appendChild(c);}));
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(render)}};
   addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); render();
   // statement fold orb: drifts and rotates with scroll (reversible)
@@ -596,6 +596,7 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
   }
   function open(n){ lastFocus=document.activeElement; lb.hidden=false; document.body.classList.add("lb-open"); show(n); $("#lbX").focus(); track("lightbox_open",{item:items[i].cap}); }
   function close(){ lb.hidden=true; document.body.classList.remove("lb-open"); media.innerHTML=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  $(".rows").addEventListener("click",e=>{ const f=e.target.closest("figure[data-lb]"); if(!f) return; const n=items.findIndex(x=>x.img&&x.img.endsWith(f.dataset.lb)); if(n>=0) open(n); });
   $$("#gallery .ggrid [data-lb]").forEach((f,n)=>{ f.setAttribute("tabindex","0"); f.setAttribute("role","button");
     f.addEventListener("click",e=>{e.preventDefault();open(n)}); f.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();open(n)} }); });
   $$("[data-lb=video]:not(figure)").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(items.findIndex(x=>x.video))}));

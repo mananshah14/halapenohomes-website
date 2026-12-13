@@ -127,6 +127,11 @@ So the hero is now exactly that:
 - OG share image now = the same hero crop with the headline, scrim and brand line.
 - If the owner ever supplies a **landscape photo or a short landscape video loop of the living room**, drop it in as `hero-living.jpg` / a muted `<video>` behind the same copy — that is the one upgrade left that research says matters.
 
+## 4k. Hero v12 — the gallery wall (13 Dec 2026; replaces §4j the same day)
+Owner on v11: the copy ("Curated coliving · Ahmedabad / Finally feels like ghar. / Handpicked housemates…") must not be on the main page, and the full-bleed photo was blurry (a 961-px phone shot cannot fill a 1440-px screen, super-resolution or not). Standing rule restored: **the first page carries only the wordmark, "Ahmedabad" top-left and "Scroll to open" bottom-right — no headline, no buttons, no scrim.**
+Design: the approved portal is back exactly (250vh desktop / 150svh phones, sticky stage, two olive panels that part on scroll, reversible, tan dots to the corners, wordmark that tightens slightly (scale ≤1.08) and splits outward). What the panels reveal is a **gallery wall**: two rows of whole room photos — top row 38% of the stage, bottom row 38%, an **olive band (24%) between them that carries the wordmark**, so the brand stays legible and the photos never sit under type. Each tile is exactly 3:4 (`width:calc(var(--h)*.75)`, `--h` = measured row height, set by script on resize), so nothing is cropped, and tiles are ~240 px wide on a laptop — a **downscale** of the 961-px originals, which is why it is crisp where full-bleed was soft. Rows drift in opposite directions (top 140 s, bottom 170 s, linear, cloned once in script for a seamless loop), pause on hover, stop under `prefers-reduced-motion`. Any tile opens the lightbox at that photo. Phones: rows 36% / band 28%. Eight photos, bottom row starts four photos later so the rows never align.
+Removed: `hero-living.jpg` (the super-resolved crop), the hero copy, scrim, `<picture>`, the curtain-on-load intro. OG image back to wordmark + living room (no headline).
+
 ## 5. Evidence rules (things that must NOT be invented)
 
 - No fabricated testimonials, reviews, press, ratings, resident counts or "X happy residents". A brand-voice card ("What we're building") replaced an earlier invented quote. Add real quotes only with the resident's permission.
@@ -207,7 +212,7 @@ Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `asset
 - **v5** — research-led additions (§4d): terms panel, included/at-actuals, steps, FAQ, composer, sticky mobile bar, OG image.
 - **v6** — Niraj Mehta review (§4e): bigger cream headings, privacy headline, Gallery tab with the walk-through video and full-frame photos, "Tell us what we missed." with the What's-included box and the Book-a-viewing form; before/after, terms panel, steps and composer removed.
 - **v7** — second review round (§4f): entrance hero, illustration + even grid gallery, copy rules (no headcounts, sofa/TV living), "Book a visit", WhatsApp community, section tracking, favicon, analytics + leads live.
-- **v8** — finished-flat photos + the 66 s walk-through (§4g). **v9** — lightbox, trust strip, enhanced photos (§4h). **v10** — three-card hero (§4i, rejected within the hour). **v11 (current)** — full-bleed photo hero with curtain intro (§4j).
+- **v8** — finished-flat photos + the 66 s walk-through (§4g). **v9** — lightbox, trust strip, enhanced photos (§4h). **v10** — three-card hero (§4i, rejected within the hour). **v11** — full-bleed photo hero with curtain intro (§4j, rejected: copy on the hero + blur). **v12 (current)** — gallery-wall portal (§4k).
 
 ## 10. Open items — ask the owner, don't assume
 
