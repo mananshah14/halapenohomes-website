@@ -97,6 +97,14 @@ Owner relayed a second review (six bullet points). Applied:
 - **Tracking:** `section_view` / `section_time` / `page_exit` events (IntersectionObserver, threshold .35, flushed on pagehide/visibilitychange) so GA4 can show time per section and where visitors leave; only `*_click` and `video_play` events are mirrored to the Leads sheet's Clicks tab. GA4 only has data from the day it was connected; **there is no older traffic data anywhere** — Cloudflare Web Analytics was never switched on (no token yet) and the DNS was DNS-only, so Cloudflare recorded nothing.
 - Hosting note: the site now also deploys on **Vercel** (project `halapenohomes-website`, git-integrated: every push to `main` builds production; `vercel.json` holds the /ig /story /wa /qr /google UTM redirects). The apex redirects to www; canonical is https://www.halapenohomes.com/. A second Claude session on the owner's Mac also pushes to this repo — always `git pull --ff-only` before editing and rebase on conflict.
 
+## 4g. Finished-flat photos and the full walk-through (13 Dec 2026)
+Owner pointed at two WhatsApp exports in `~/Downloads` ("WhatsApp Unknown 2026-12-13 at 2.50.31 PM" = 21 photos + 4 videos shot 8 Dec; "…2.50.33 PM" = 14 kitchen/bathroom photos shot 7 Dec) and asked for the best content to be published. The flat is now finished and furnished (beige sofa, round wooden coffee table, two ottomans, brown curtains, yellow/cream bedding with reading lights, grey-blue kitchen cabinets on black granite, cane dining chairs, open wardrobe with drawers). Selected and shipped:
+- **Gallery** (`assets/n-*.jpg`, 961×1280 WhatsApp-size, AC stickers inpainted on both bedroom shots, light warm grade): living · bedroom · kitchen · dining · the other bedroom · wardrobe · living in the evening · attached bathroom, plus the **full walk-through video** `assets/walk.mp4` — the 68-second clip "WhatsApp Video 2026-12-08 at 4.52.29 PM.mp4" (front door and fingerprint lock → entrance → living → dining → kitchen → bedroom → bathroom → wardrobe → living), re-encoded 480×854 h264 crf 25, muted, 7.4 MB; poster at 13 s. The artifact build inlines `src/walk-preview.mp4` (360×640, 1.4 MB) instead so it stays under the artifact size cap. The other three clips (42 s, 51 s, 61 s) cover the same route; the 42 s one is the runner-up if a shorter film is ever wanted.
+- **Deck** now all real photos: living · bedroom · kitchen · type card (rooms) · dining · wardrobe · the other bedroom · society · waitlist (`assets/sq-n-*.jpg`, 900² centre crops). The fold orb uses `sq-n-living.jpg`.
+- **OG share image** regenerated with the living room.
+- Removed from the repo: every pre-furnishing photo (`g-*`, `sq-bed-*`, `sq-dining`, `sq-entrance`, `sq-living`, `sq-wardrobe`, `living-after*`, `living-before`). Not used (available in the export if wanted): bathroom wide shots, utility room (mop bucket in frame), water purifier, dish racks, the kitchen-counter set-up shots, and the front-door shot (shows the "C2 1703" flat number — never publish without cropping it out).
+- Rule still standing: the cover illustration stays the hero; never crop it; the gallery video label now reads "Full house walk-through · 68 seconds".
+
 ## 5. Evidence rules (things that must NOT be invented)
 
 - No fabricated testimonials, reviews, press, ratings, resident counts or "X happy residents". A brand-voice card ("What we're building") replaced an earlier invented quote. Add real quotes only with the resident's permission.
@@ -182,7 +190,7 @@ Deck cards are the `CARDS` array in the deck IIFE (square ~900px crops in `asset
 
 1. WhatsApp business number (CONFIG still `919825518567` (set 30 Nov 2026 from the owner) — the viewing form and every button point at it), Instagram handle, email.
 1b. The four IDs for `CONFIG.leads` / `ga4` / `clarity` / `cloudflare` once the owner follows `leads/README.md` (Apps Script deployment, GA4 property, Clarity project) — paste, rebuild, push.
-2. The full-house walk-through film (being recorded by the owner's friend) → `assets/walk.mp4` + poster; the gallery label "coming soon" then goes.
+2. (done 13 Dec 2026) Full walk-through film is live.
 3. Logo in the header (`halapeno-homes-logo-transparent.png` exists; the site still uses the text wordmark).
 4. Clean reshoot of the flat (pillow plastic, mattress label, kitchen and bathroom are unusable as shot); the living room once the projector wall is finished.
 5. Wording of the Curfew row ("come & go freely" is a placeholder) and confirmation that the included / at-actuals and FAQ terms still match the agreement.

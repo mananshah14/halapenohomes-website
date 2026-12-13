@@ -296,7 +296,7 @@
 <!-- ===== STATEMENT FOLD ===== -->
 <section class="fold" id="fold">
   <div class="idx" aria-hidden="true">01</div>
-  <div class="orb" id="orb" aria-hidden="true"><img src="{{IMG:sq-entrance.jpg}}" alt=""></div>
+  <div class="orb" id="orb" aria-hidden="true"><img src="{{IMG:sq-n-living.jpg}}" alt=""></div>
   <div class="wrap">
     <span class="lbl acc rv">What Halapeno Homes means</span>
     <h2 class="rv d1">A curated living space where strangers become friends and a house becomes home, <span class="acc">a space that</span> <span class="script">finally feels like ghar.</span></h2>
@@ -324,18 +324,18 @@
   <div class="wrap">
     <div class="head">
       <div><span class="lbl acc rv">Gallery</span><h2 class="rv d1" style="margin-top:20px">Have a <span class="script">look around.</span></h2></div>
-      <span class="lbl rv d2" id="galNote">Full house walk-through · coming soon</span>
+      <span class="lbl rv d2" id="galNote">Full house walk-through · 68 seconds</span>
     </div>
     <div class="ggrid">
-      <figure class="vid rv d1" id="galWrap"><video id="galVid" src="{{VID:walk.mp4}}" poster="{{IMG:walk-poster.jpg}}" controls muted playsinline preload="metadata" aria-label="A walk through the home"></video></figure>
-      <figure class="rv d2"><img src="{{IMG:g-bed-night.jpg}}" alt="Bedroom at night with the lights on" loading="lazy" decoding="async"><figcaption>The bedroom, lights on</figcaption></figure>
-      <figure class="rv"><img src="{{IMG:g-dining.jpg}}" alt="Dining table with cane chairs" loading="lazy" decoding="async"><figcaption>Dining</figcaption></figure>
-      <figure class="rv d1"><img src="{{IMG:g-bed-window.jpg}}" alt="Bedroom by day with the city in the window" loading="lazy" decoding="async"><figcaption>The bedroom, by day</figcaption></figure>
-      <figure class="rv d2"><img src="{{IMG:g-wardrobe.jpg}}" alt="Wardrobe doors and open shelves" loading="lazy" decoding="async"><figcaption>Wardrobe &amp; open shelves</figcaption></figure>
-      <figure class="rv"><img src="{{IMG:g-entrance.jpg}}" alt="The entrance by day, with the round mirror and shoe rack" loading="lazy" decoding="async"><figcaption>The entrance</figcaption></figure>
-      <figure class="rv d1"><img src="{{IMG:g-door.jpg}}" alt="The front door open onto the entrance" loading="lazy" decoding="async"><figcaption>The door</figcaption></figure>
-      <figure class="rv d2"><img src="{{IMG:g-bed-day.jpg}}" alt="Bedroom with curtains drawn" loading="lazy" decoding="async"><figcaption>Curtains drawn</figcaption></figure>
-      <figure class="rv"><img src="{{IMG:g-wardrobe-2.jpg}}" alt="Wardrobe wall with shelves" loading="lazy" decoding="async"><figcaption>Your side of the wardrobe</figcaption></figure>
+      <figure class="vid rv" id="galWrap"><video id="galVid" src="{{VID:walk.mp4}}" poster="{{IMG:walk-poster.jpg}}" controls muted playsinline preload="metadata" aria-label="A walk through the whole home, from the front door to the bedrooms"></video></figure>
+      <figure class="rv d1"><img src="{{IMG:n-living.jpg}}" alt="The living room: sofa, ottomans and a round wooden coffee table by the window" loading="lazy" decoding="async"><figcaption>The living room</figcaption></figure>
+      <figure class="rv d2"><img src="{{IMG:n-bed-1.jpg}}" alt="A bedroom with two beds, reading lights and the city in the window" loading="lazy" decoding="async"><figcaption>The bedroom</figcaption></figure>
+      <figure class="rv"><img src="{{IMG:n-kitchen.jpg}}" alt="The kitchen: black granite counter, hob and cabinets" loading="lazy" decoding="async"><figcaption>The kitchen</figcaption></figure>
+      <figure class="rv d1"><img src="{{IMG:n-dining.jpg}}" alt="Dining table with cane chairs" loading="lazy" decoding="async"><figcaption>Dining</figcaption></figure>
+      <figure class="rv d2"><img src="{{IMG:n-bed-2.jpg}}" alt="The second bedroom, curtains drawn, reading lights on either side" loading="lazy" decoding="async"><figcaption>The other bedroom</figcaption></figure>
+      <figure class="rv"><img src="{{IMG:n-wardrobe.jpg}}" alt="A wardrobe open: shelves, hanging space and drawers" loading="lazy" decoding="async"><figcaption>Your wardrobe</figcaption></figure>
+      <figure class="rv d1"><img src="{{IMG:n-living-evening.jpg}}" alt="The living room in the evening with the curtains drawn" loading="lazy" decoding="async"><figcaption>Evenings in</figcaption></figure>
+      <figure class="rv d2"><img src="{{IMG:n-bath.jpg}}" alt="An attached bathroom with a basin counter and geyser" loading="lazy" decoding="async"><figcaption>Attached bathroom</figcaption></figure>
     </div>
   </div>
 </section>
@@ -563,13 +563,13 @@ if(!reduce){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersec
   const el=$("#deck"), dots=$("#dots"), hint=$("#hint");
   const home=CONFIG.homes[0];
   const CARDS=[
-    {img:"{{IMG:sq-bed-night.jpg}}", code:home.code+" · 01", t:"The bedroom, lights on", s:"Quiet, warm, yours"},
-    {img:"{{IMG:sq-entrance.jpg}}", code:home.code+" · 02", t:"The entrance", s:"Shoes off, you're home"},
-    {img:"{{IMG:sq-bed-day.jpg}}", code:home.code+" · 03", t:"The bedroom, by day", s:"Your side of the room"},
+    {img:"{{IMG:sq-n-living.jpg}}", code:home.code+" · 01", t:"The living room", s:"Where the evenings happen"},
+    {img:"{{IMG:sq-n-bed-1.jpg}}", code:home.code+" · 02", t:"The bedroom", s:"Quiet, warm, yours"},
+    {img:"{{IMG:sq-n-kitchen.jpg}}", code:home.code+" · 03", t:"The kitchen", s:"Full-size, fully stocked"},
     {type:true, code:home.code+" · 04", h:'Two rooms,<br>attached <span class="script">baths.</span>', p:"Two rooms with attached bathrooms, a full kitchen and a utility room.", tags:["Attached bathrooms","Full kitchen","Utility room"], plan:true},
-    {img:"{{IMG:sq-dining.jpg}}", code:home.code+" · 05", t:"Dining", s:"House dinners and long conversations"},
-    {img:"{{IMG:sq-wardrobe.jpg}}", code:home.code+" · 06", t:"Wardrobes & shelves", s:"A wardrobe each, open shelves, a vanity and drawers"},
-    {type:true, code:home.code+" · 07", h:'The living <span class="script">room.</span>', p:"A sofa, a centre table and a TV unit — the room everyone drifts to after dinner.", tags:["Sofa","Centre table","TV unit"]},
+    {img:"{{IMG:sq-n-dining.jpg}}", code:home.code+" · 05", t:"Dining", s:"House dinners and long conversations"},
+    {img:"{{IMG:sq-n-wardrobe.jpg}}", code:home.code+" · 06", t:"Your wardrobe", s:"A wardrobe each, open shelves, a vanity and drawers"},
+    {img:"{{IMG:sq-n-bed-2.jpg}}", code:home.code+" · 07", t:"The other bedroom", s:"Reading lights on either side"},
     {type:true, code:home.code+" · 08", h:"A gated society", p:"Off S.G. Highway, with 24×7 security. Your backyard has a pool.", tags:["Pool","Gym","Multipurpose court","24×7 security"]},
     {type:true, code:CONFIG.homes[1].code, h:'Next home,<br><span class="script">Ahmedabad.</span>', p:"Same rules, same care, a different address. Join the waitlist and be the first to see it.", tags:["Waitlist open","Ahmedabad"], cta:true},
   ];

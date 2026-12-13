@@ -20,7 +20,8 @@ html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<met
 out = root/'src'/'dist'; out.mkdir(exist_ok=True)
 mime = lambda n: 'image/png' if n.endswith('.png') else 'image/jpeg'
 art = re.sub(r'\{\{IMG:([^}]+)\}\}', lambda m: 'data:'+mime(m.group(1))+';base64,'+base64.b64encode((assets/m.group(1)).read_bytes()).decode(), tpl)
-art = re.sub(r'\{\{VID:([^}]+)\}\}', lambda m: 'data:video/mp4;base64,'+base64.b64encode((assets/m.group(1)).read_bytes()).decode(), art)
+vid_for_art = lambda n: (root/'src'/'walk-preview.mp4') if n=='walk.mp4' and (root/'src'/'walk-preview.mp4').exists() else assets/n   # the artifact gets a small preview encode so it stays under the size cap
+art = re.sub(r'\{\{VID:([^}]+)\}\}', lambda m: 'data:video/mp4;base64,'+base64.b64encode(vid_for_art(m.group(1)).read_bytes()).decode(), art)
 # fonts inlined too (the artifact host blocks relative/external assets), and relative preloads dropped
 art = re.sub(r'url\("assets/fonts/([^"]+)"\)', lambda m: 'url("data:font/woff2;base64,'+base64.b64encode((assets/'fonts'/m.group(1)).read_bytes()).decode()+'")', art)
 art = re.sub(r'<link rel="preload" href="assets/fonts/[^>]+>\n', '', art)
