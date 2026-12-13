@@ -78,10 +78,14 @@
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  .stage .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(40px) saturate(1.02);opacity:.95}
-  .stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;will-change:transform}
-  .stage .duo{display:none}   /* the cover is shown exactly as supplied: no wash */
-  .stage .veil{display:none}  /* no vignette either */
+  /* the home at a glance: three whole photos as cards — nothing cropped, nothing tinted */
+  .spread{position:absolute;inset:0;z-index:1}
+  .pc{position:absolute;margin:0;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--ground-2);box-shadow:0 30px 70px rgba(84,62,44,.35),0 2px 0 rgba(234,220,204,.12) inset;will-change:transform,opacity;opacity:0}
+  .pc img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc figcaption{position:absolute;left:12px;bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(84,62,44,.72);color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+  .pc-c{height:56svh;left:50%;top:33svh;transform:translateX(-50%) translateY(40px) scale(.94)}
+  .pc-l{height:42svh;left:calc(50% - 21svh - 20vw);top:44svh;transform:translateY(60px) rotate(0deg)}
+  .pc-r{height:42svh;left:calc(50% + 21svh + 20vw - 31.5svh);top:44svh;transform:translateY(60px) rotate(0deg)}
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
   .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
@@ -94,7 +98,7 @@
   .meta.bl{left:clamp(20px,4vw,56px);bottom:26px}
   .meta.br{right:clamp(20px,4vw,56px);bottom:26px;text-align:right}
   .meta b{color:var(--acc);font-weight:400}
-  .hero-acts{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,60px);z-index:7;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s}
+  .hero-acts{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,28px);z-index:7;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s}
   .hero-acts.on{opacity:1;transform:none;pointer-events:auto}
   .hero-acts .btn{box-shadow:0 10px 30px rgba(84,62,44,.25)}
   .hero-acts .btn.play{background:rgba(84,62,44,.72);border-color:transparent;color:var(--cream);backdrop-filter:blur(8px)}
@@ -268,6 +272,9 @@
 
   @media (max-width:960px){
     .portal{height:150svh}
+    .pc-c{height:50svh;top:30svh}
+    .pc-l{height:36svh;left:-12vw;top:40svh}
+    .pc-r{height:36svh;left:auto;right:-12vw;top:40svh}
     .links{display:none}
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
@@ -296,6 +303,10 @@
     .row{grid-template-columns:1fr auto;padding:18px 0}
     .row .lbl{grid-column:1/-1}
     .mark{font-size:11.2vw}
+    .hero-acts{bottom:84px}
+    .hero-acts .btn.solid{display:none}   /* the phone bar already has Book a visit; keep only the film link here */
+    .pc-c{height:46svh;top:28svh}
+    .pc-l,.pc-r{height:34svh;top:36svh}
     .fold h2 .script{white-space:normal}
   }
 </style>
@@ -321,10 +332,11 @@
 <!-- ===== PORTAL HERO ===== -->
 <section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <img class="bg" src="assets/n-living.jpg" alt="" aria-hidden="true">
-      <img class="ph" id="ph" src="assets/n-living.jpg" alt="The Halapeno Homes living room: a beige sofa and ottomans, a round wooden coffee table, brown curtains and the city in the window" fetchpriority="high">
-    <div class="duo" id="duo"></div>
-    <div class="veil"></div>
+    <div class="spread" id="spread" aria-label="The home at a glance">
+      <figure class="pc pc-l"><img src="assets/n-bed-1.jpg" alt="A bedroom with two beds, reading lights and the city in the window" decoding="async"><figcaption>The bedroom</figcaption></figure>
+      <figure class="pc pc-c"><img src="assets/n-living.jpg" alt="The living room: a beige sofa and ottomans, a round wooden coffee table, brown curtains and the city in the window" fetchpriority="high"><figcaption>The living room</figcaption></figure>
+      <figure class="pc pc-r"><img src="assets/n-kitchen.jpg" alt="The kitchen: black granite counter, hob and cabinets" decoding="async"><figcaption>The kitchen</figcaption></figure>
+    </div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
     <i class="dot a" id="dotA"></i><i class="dot b" id="dotB"></i>
     <h1 class="mark" id="mark"><span id="w1">Halapeno</span><span id="w2">Homes</span></h1>
@@ -537,10 +549,11 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
 
 /* ---- PORTAL: everything bound to scroll position (reversible) ---- */
 (function portal(){
-  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), ph=$("#ph"), duo=$("#duo"), mark=$("#mark"), w1=$("#w1"), w2=$("#w2"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta");
+  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), cards={c:$(".pc-c"),l:$(".pc-l"),r:$(".pc-r")}, mark=$("#mark"), w1=$("#w1"), w2=$("#w2"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta");
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   const gapPx=()=>parseFloat(getComputedStyle(mark).columnGap||getComputedStyle(mark).gap)||0;
-  let ticking=false;
+  let ticking=false, mx=0, my=0;
+  if(matchMedia("(pointer:fine)").matches) addEventListener("pointermove",ev=>{mx=ev.clientX/innerWidth-.5; my=ev.clientY/innerHeight-.5; req();},{passive:true});
   function render(){
     ticking=false;
     const vh=innerHeight, total=portal.offsetHeight-vh, y=Math.min(Math.max(-portal.getBoundingClientRect().top,0),total);
@@ -548,16 +561,20 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
     // panels clear the frame entirely
     pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
     // image settles, duotone rises
-    // the cover stays exactly as supplied: whole, no zoom, no wash
-    // the cover is bright: the wordmark goes cream → brown as the panels part, so it stays legible on the photo
-    const k=Math.min(1,Math.max(0,(e-.25)/.45)); mark.style.color=`rgb(${Math.round(234-150*k)},${Math.round(220-158*k)},${Math.round(204-160*k)})`;
-    mark.style.textShadow=k>0?`0 0 ${Math.round(18*k)}px rgba(234,220,204,${(.85*k).toFixed(2)}), 0 0 ${Math.round(70*k)}px rgba(234,220,204,${(.55*k).toFixed(2)})`:"none";
+    // the three cards rise and settle as the panels part (centre first, sides a beat later)
+    const kc=Math.min(1,Math.max(0,(e-.15)/.55)), ks=Math.min(1,Math.max(0,(e-.3)/.55));
+    // a gentle pointer parallax once open: the side cards sit a layer deeper, so they drift a little more
+    const px=mx*e, py=my*e;
+    cards.c.style.opacity=kc.toFixed(3); cards.c.style.transform=`translateX(calc(-50% + ${(px*-10).toFixed(1)}px)) translateY(${(40*(1-kc)+py*-6).toFixed(1)}px) scale(${(.94+.06*kc).toFixed(3)})`;
+    cards.l.style.opacity=ks.toFixed(3); cards.l.style.transform=`translate(${(px*-20).toFixed(1)}px,${(60*(1-ks)+py*-12).toFixed(1)}px) rotate(${(-5*ks).toFixed(2)}deg)`;
+    cards.r.style.opacity=ks.toFixed(3); cards.r.style.transform=`translate(${(px*-20).toFixed(1)}px,${(60*(1-ks)+py*-12).toFixed(1)}px) rotate(${(5*ks).toFixed(2)}deg)`;
     // dots travel to opposite corners
     dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
     // wordmark grows while tracking tightens; halves travel ~half their width to opposite edges
     // grow + tighten together; cap the scale so the open title still fits the viewport
-    const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.34,(innerWidth-2*pad)/T)), s=1+(sMax-1)*e;
-    mark.style.transform=`translateY(calc(-50% - ${(e*14).toFixed(2)}vh)) scale(${s})`;   // drifts up a little so the open title sits above the sofa mark.style.letterSpacing=(-.02-.04*e)+"em";
+    const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.08,(innerWidth-2*pad)/T)), s=1+(sMax-1)*e;
+    const lift=innerWidth<=640?32:30;   // from the centre of the closed panels up to a title band above the cards
+    mark.style.transform=`translateY(calc(-50% - ${(e*lift).toFixed(2)}svh)) scale(${s})`; mark.style.letterSpacing=(-.02-.04*e)+"em";
     // halves travel outward until their outer edges reach the page padding
     const room=Math.max(0,(innerWidth/2-pad)-(T/2)*s)/s;           // px of travel available inside the scaled title
     const tx=Math.min(room, w1.offsetWidth*.5)*e;                   // ≈ half their own width, never past the edge
