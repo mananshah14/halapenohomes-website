@@ -73,19 +73,11 @@
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  /* behind the panels: two rows of whole room photos drifting past each other, with an olive band for the wordmark between them */
-  .rows{position:absolute;inset:0;z-index:1}
-  .row{position:absolute;left:0;right:0;overflow:hidden}
-  .row.top{top:0;height:38%}
-  .row.bot{bottom:0;height:38%}
-  .band{position:absolute;left:0;right:0;top:38%;height:24%;background:var(--ground);z-index:2}
-  .track{display:flex;height:100%;width:max-content;animation:drift 140s linear infinite;will-change:transform}
-  .row.bot .track{animation-direction:reverse;animation-duration:170s}
-  .rows:hover .track{animation-play-state:paused}
-  .row figure{height:100%;width:calc(var(--h,320px) * .75);flex:none;margin:0 10px 0 0;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--ground-2)}   /* --h = the row height in px, set by script, so every tile is exactly 3:4 */
-  .row figure img{width:100%;height:100%;object-fit:cover;display:block}
-  @keyframes drift{to{transform:translate3d(-50%,0,0)}}
-  @media (prefers-reduced-motion:reduce){.track{animation:none}}
+  /* behind the panels: one photograph, whole, with room to breathe; three rooms take turns */
+  .solo{position:absolute;left:50%;top:27svh;height:min(68svh,calc((100vw - 48px) * 1.333));aspect-ratio:3/4;transform:translateX(-50%) translateY(26px) scale(.97);opacity:0;z-index:1;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px rgba(84,62,44,.32);background:var(--ground-2);will-change:transform,opacity;cursor:zoom-in}
+  .solo figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+  .solo figure.on{opacity:1}
+  .solo img{width:100%;height:100%;object-fit:cover;display:block}
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
   .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
@@ -294,8 +286,7 @@
     .row .lbl{grid-column:1/-1}
     .mark{font-size:11.2vw}
     .meta.tr,.meta.br{display:none}
-    .row figure{margin-right:6px}
-    .row.top{height:36%} .row.bot{height:36%} .band{top:36%;height:28%}
+    .solo{top:26svh;height:min(60svh,calc((100vw - 32px) * 1.333))}
     .fold h2 .script{white-space:normal}
   }
 </style>
@@ -319,10 +310,10 @@
 <!-- ===== PORTAL HERO ===== -->
 <section class="portal" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <div class="rows" aria-label="The rooms">
-      <div class="row top"><div class="track"><figure data-lb="n-living.jpg"><img src="{{IMG:n-living.jpg}}" alt="The living room" fetchpriority="high" decoding="async"></figure><figure data-lb="n-bed-1.jpg"><img src="{{IMG:n-bed-1.jpg}}" alt="The bedroom" fetchpriority="high" decoding="async"></figure><figure data-lb="n-kitchen.jpg"><img src="{{IMG:n-kitchen.jpg}}" alt="The kitchen" fetchpriority="high" decoding="async"></figure><figure data-lb="n-dining.jpg"><img src="{{IMG:n-dining.jpg}}" alt="Dining" loading="lazy" decoding="async"></figure><figure data-lb="n-bed-2.jpg"><img src="{{IMG:n-bed-2.jpg}}" alt="The other bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living-evening.jpg"><img src="{{IMG:n-living-evening.jpg}}" alt="Evenings in" loading="lazy" decoding="async"></figure><figure data-lb="n-wardrobe.jpg"><img src="{{IMG:n-wardrobe.jpg}}" alt="Your wardrobe" loading="lazy" decoding="async"></figure><figure data-lb="n-bath.jpg"><img src="{{IMG:n-bath.jpg}}" alt="Attached bathroom" loading="lazy" decoding="async"></figure></div></div>
-      <div class="band" aria-hidden="true"></div>
-      <div class="row bot"><div class="track"><figure data-lb="n-bed-2.jpg"><img src="{{IMG:n-bed-2.jpg}}" alt="The other bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living-evening.jpg"><img src="{{IMG:n-living-evening.jpg}}" alt="Evenings in" loading="lazy" decoding="async"></figure><figure data-lb="n-wardrobe.jpg"><img src="{{IMG:n-wardrobe.jpg}}" alt="Your wardrobe" loading="lazy" decoding="async"></figure><figure data-lb="n-bath.jpg"><img src="{{IMG:n-bath.jpg}}" alt="Attached bathroom" loading="lazy" decoding="async"></figure><figure data-lb="n-living.jpg"><img src="{{IMG:n-living.jpg}}" alt="The living room" loading="lazy" decoding="async"></figure><figure data-lb="n-bed-1.jpg"><img src="{{IMG:n-bed-1.jpg}}" alt="The bedroom" loading="lazy" decoding="async"></figure><figure data-lb="n-kitchen.jpg"><img src="{{IMG:n-kitchen.jpg}}" alt="The kitchen" loading="lazy" decoding="async"></figure><figure data-lb="n-dining.jpg"><img src="{{IMG:n-dining.jpg}}" alt="Dining" loading="lazy" decoding="async"></figure></div></div>
+    <div class="solo" id="solo" aria-label="The home">
+      <figure class="on" data-lb="n-living.jpg"><img src="{{IMG:n-living.jpg}}" alt="The living room: a beige sofa and ottomans around a round wooden table, by a tall window" fetchpriority="high" decoding="async"></figure>
+      <figure data-lb="n-bed-1.jpg"><img src="{{IMG:n-bed-1.jpg}}" alt="A bedroom with two beds, reading lights and the city in the window" loading="lazy" decoding="async"></figure>
+      <figure data-lb="n-kitchen.jpg"><img src="{{IMG:n-kitchen.jpg}}" alt="The kitchen: black granite counter, hob and cabinets" loading="lazy" decoding="async"></figure>
     </div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
     <i class="dot a" id="dotA"></i><i class="dot b" id="dotB"></i>
@@ -535,28 +526,28 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
 
 /* ---- PORTAL: bound to scroll position (reversible). The panels part; the wordmark rises away; the rooms drift behind. ---- */
 (function portal(){
-  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), mark=$("#mark"), w1=$("#w1"), w2=$("#w2"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta");
-  const gapPx=()=>parseFloat(getComputedStyle(mark).columnGap||getComputedStyle(mark).gap)||0;
+  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), mark=$("#mark"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta"), solo=$("#solo");
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   let ticking=false;
-  const size=()=>$$(".row").forEach(r=>r.style.setProperty("--h",r.clientHeight+"px"));
-  addEventListener("resize",size); size();
   function render(){
     ticking=false;
     const vh=innerHeight, total=portal.offsetHeight-vh, y=Math.min(Math.max(-portal.getBoundingClientRect().top,0),total);
     const p=total>0?y/total:0, e=ease(p);
     pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
     dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
-    // the wordmark grows a touch and tightens while its halves travel outward, inside the olive band (the original spec)
-    const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.08,(innerWidth-2*pad)/T)), sc=1+(sMax-1)*e;
-    mark.style.transform=`translateY(-50%) scale(${sc})`; mark.style.letterSpacing=(-.02-.04*e)+"em";
-    const room=Math.max(0,(innerWidth/2-pad)-(T/2)*sc)/sc, tx=Math.min(room,w1.offsetWidth*.5)*e;
-    w1.style.transform=`translate3d(${-tx}px,0,0)`; w2.style.transform=`translate3d(${tx}px,0,0)`;
+    // the wordmark tightens a little and rises to sit above the photograph; the photograph settles in beneath it
+    const lift=innerWidth<=640?34:35;
+    mark.style.transform=`translateY(calc(-50% - ${(e*lift).toFixed(2)}svh)) scale(${(1-.12*e).toFixed(3)})`; mark.style.letterSpacing=(-.02-.02*e)+"em";
+    const k=Math.min(1,Math.max(0,(e-.2)/.6));
+    solo.style.opacity=k.toFixed(3); solo.style.transform=`translateX(-50%) translateY(${(26*(1-k)).toFixed(1)}px) scale(${(.97+.03*k).toFixed(3)})`;
     metas.forEach(m=>m.style.opacity=(1-Math.min(1,p*2.2)).toFixed(3));
     $("#nav").style.background=`rgba(124,113,78,${.55+.3*Math.min(1,p*2)})`;
   }
-  // second copy of each row so the drift loops without a seam
-  $$(".row .track").forEach(track=>[...track.children].forEach(f=>{const c=f.cloneNode(true); c.setAttribute("aria-hidden","true"); c.querySelector("img").alt=""; c.querySelector("img").loading="lazy"; c.querySelector("img").removeAttribute("fetchpriority"); track.appendChild(c);}));
+  // three rooms take turns, slowly; still under reduced motion
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const fs=$$("#solo figure"); let i=0;
+    setInterval(()=>{ if(document.hidden) return; fs[i].classList.remove("on"); i=(i+1)%fs.length; fs[i].classList.add("on"); },6500);
+  }
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(render)}};
   addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); render();
   // statement fold orb: drifts and rotates with scroll (reversible)
@@ -589,7 +580,7 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
   }
   function open(n){ lastFocus=document.activeElement; lb.hidden=false; document.body.classList.add("lb-open"); show(n); $("#lbX").focus(); track("lightbox_open",{item:items[i].cap}); }
   function close(){ lb.hidden=true; document.body.classList.remove("lb-open"); media.innerHTML=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
-  $(".rows").addEventListener("click",e=>{ const f=e.target.closest("figure[data-lb]"); if(!f) return; const n=items.findIndex(x=>x.img&&x.img.endsWith(f.dataset.lb)); if(n>=0) open(n); });
+  $("#solo").addEventListener("click",()=>{ const f=$("#solo figure.on"); const n=items.findIndex(x=>x.img&&x.img.endsWith(f.dataset.lb)); if(n>=0) open(n); });
   $$("#gallery .ggrid [data-lb]").forEach((f,n)=>{ f.setAttribute("tabindex","0"); f.setAttribute("role","button");
     f.addEventListener("click",e=>{e.preventDefault();open(n)}); f.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();open(n)} }); });
   $$("[data-lb=video]:not(figure)").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(items.findIndex(x=>x.video))}));
