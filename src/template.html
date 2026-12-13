@@ -71,33 +71,35 @@
   .nav .btn{height:34px;padding:0 16px;font-size:10px}
 
   /* ===== PORTAL HERO ===== */
-  .portal{height:250vh;position:relative}
-  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--ground)}
-  /* the home at a glance: three whole photos as cards — nothing cropped, nothing tinted */
-  .spread{position:absolute;inset:0;z-index:1}
-  .pc{position:absolute;margin:0;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--ground-2);box-shadow:0 30px 70px rgba(84,62,44,.35),0 2px 0 rgba(234,220,204,.12) inset;will-change:transform,opacity;opacity:0}
-  .pc img{width:100%;height:100%;object-fit:cover;display:block}
-  .pc figcaption{position:absolute;left:12px;bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(84,62,44,.72);color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
-  .pc-c{height:56svh;left:50%;top:33svh;transform:translateX(-50%) translateY(40px) scale(.94)}
-  .pc-l{height:42svh;left:calc(50% - 21svh - 20vw);top:44svh;transform:translateY(60px) rotate(0deg)}
-  .pc-r{height:42svh;left:calc(50% + 21svh + 20vw - 31.5svh);top:44svh;transform:translateY(60px) rotate(0deg)}
+  .hero{height:100vh;height:100svh;min-height:560px;position:relative;overflow:hidden;background:var(--ground);isolation:isolate}
+  .stage{position:absolute;inset:0}
+  .hp img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:50% 55%;will-change:transform;display:block}
+  .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(84,62,44,.78) 0%,rgba(84,62,44,.38) 38%,rgba(84,62,44,0) 68%),linear-gradient(to right,rgba(84,62,44,.42),rgba(84,62,44,0) 55%)}
   .panel{position:absolute;top:0;bottom:0;width:52%;background:var(--ground);will-change:transform;z-index:3}
   .panel.l{left:0}.panel.r{right:0}
-  .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px 2px rgba(157,129,100,.7);transform:translate(-50%,-50%);z-index:4;will-change:transform}
-  .dot.b{background:var(--acc-2);box-shadow:0 0 12px 2px rgba(234,220,204,.6)}
   .mark{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:5;display:flex;justify-content:center;gap:.22em;font-family:var(--display);font-weight:600;font-size:clamp(44px,8.6vw,136px);letter-spacing:-.02em;line-height:1;color:var(--ink);white-space:nowrap;will-change:transform,letter-spacing;pointer-events:none}
   .mark span{display:inline-block;will-change:transform}
+  .hero-copy{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(40px,9vh,88px);z-index:4;max-width:min(860px,92vw);color:var(--cream);opacity:0;transform:translateY(22px);will-change:transform,opacity}
+  .hero-copy .lbl{color:var(--ink)}
+  .hero-copy h2{font-size:clamp(44px,7vw,112px);line-height:.96;letter-spacing:-.03em;color:var(--cream);margin-top:18px;text-shadow:0 2px 24px rgba(84,62,44,.35)}
+  .hero-copy h2 .script{font-size:1.18em;color:var(--acc-2)}
+  .hero-copy p{margin-top:18px;font-size:clamp(15px,1.25vw,19px);color:var(--ink);max-width:46ch;line-height:1.55}
+  .hero-copy .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero-copy .btn.ghost{border-color:rgba(234,220,204,.55);color:var(--cream);background:rgba(84,62,44,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero-copy .btn.ghost:hover{background:rgba(84,62,44,.5)}
+  .hero-copy .btn.ghost i{font-style:normal;font-size:9px;margin-left:9px;color:var(--acc-2)}
+  html.open .hero-copy{opacity:1;transform:none;transition:opacity .9s ease .55s,transform .9s cubic-bezier(.22,1,.36,1) .55s}
+  html.open .panel{transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
+  html.open .panel.l{transform:translate3d(-115%,0,0)} html.open .panel.r{transform:translate3d(115%,0,0)}
+  html.open .mark{transition:transform 1.05s cubic-bezier(.76,0,.24,1),opacity .6s ease .35s;transform:translateY(calc(-50% - 34svh)) scale(.42);opacity:0;pointer-events:none}
+  html.no-intro .panel,html.no-intro .mark{display:none}
+  html.no-intro .hero-copy{opacity:1;transform:none}
   .meta{position:absolute;z-index:6;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2);white-space:nowrap}
   .meta.tl{left:clamp(20px,4vw,56px);top:calc(var(--nav) + 22px)}
   .meta.tr{right:clamp(20px,4vw,56px);top:calc(var(--nav) + 22px);text-align:right}
   .meta.bl{left:clamp(20px,4vw,56px);bottom:26px}
   .meta.br{right:clamp(20px,4vw,56px);bottom:26px;text-align:right}
   .meta b{color:var(--acc);font-weight:400}
-  .hero-acts{position:absolute;left:0;right:0;bottom:clamp(14px,3vh,28px);z-index:7;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s}
-  .hero-acts.on{opacity:1;transform:none;pointer-events:auto}
-  .hero-acts .btn{box-shadow:0 10px 30px rgba(84,62,44,.25)}
-  .hero-acts .btn.play{background:rgba(84,62,44,.72);border-color:transparent;color:var(--cream);backdrop-filter:blur(8px)}
-  .hero-acts .btn.play i{font-style:normal;font-size:9px;margin-left:9px;color:var(--acc-2)}
   .meta .scr{display:inline-block;width:34px;height:1px;background:var(--ink-2);vertical-align:middle;margin-left:10px}
 
   /* ===== STATEMENT FOLD ===== */
@@ -266,10 +268,8 @@
   .menu .lbl{margin-top:30px}
 
   @media (max-width:960px){
-    .portal{height:150svh}
-    .pc-c{height:50svh;top:30svh}
-    .pc-l{height:36svh;left:-12vw;top:40svh}
-    .pc-r{height:36svh;left:auto;right:-12vw;top:40svh}
+    .hp img{object-position:62% 50%}
+    .hero-copy{bottom:clamp(36px,8vh,70px)}
     .links{display:none}
     .burger{display:flex}
     .homes .wrap,.twin{grid-template-columns:1fr}
@@ -294,14 +294,13 @@
     .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:48;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(84,62,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hair)}
     .sticky .btn{flex:1;justify-content:center;height:44px}
     body{padding-bottom:70px}
-    .meta.tr,.meta.br{display:none}
     .row{grid-template-columns:1fr auto;padding:18px 0}
     .row .lbl{grid-column:1/-1}
     .mark{font-size:11.2vw}
-    .hero-acts{bottom:84px}
-    .hero-acts .btn.solid{display:none}   /* the phone bar already has Book a visit; keep only the film link here */
-    .pc-c{height:46svh;top:28svh}
-    .pc-l,.pc-r{height:34svh;top:36svh}
+    .hero-copy{bottom:96px}   /* clear the fixed bar */
+    .hero-copy h2{font-size:clamp(38px,12vw,60px)}
+    .hero-copy .acts .solid{display:none}   /* the bar has Book a visit */
+    .scrim{background:linear-gradient(to top,rgba(84,62,44,.85) 0%,rgba(84,62,44,.45) 42%,rgba(84,62,44,0) 70%)}
     .fold h2 .script{white-space:normal}
   }
 </style>
@@ -323,19 +322,22 @@
 <main id="top">
 
 <!-- ===== PORTAL HERO ===== -->
-<section class="portal" id="portal" aria-label="Halapeno Homes">
+<section class="hero" id="portal" aria-label="Halapeno Homes">
   <div class="stage" id="stage">
-    <div class="spread" id="spread" aria-label="The home at a glance">
-      <figure class="pc pc-l"><img src="{{IMG:n-bed-1.jpg}}" alt="A bedroom with two beds, reading lights and the city in the window" decoding="async"><figcaption>The bedroom</figcaption></figure>
-      <figure class="pc pc-c"><img src="{{IMG:n-living.jpg}}" alt="The living room: a beige sofa and ottomans, a round wooden coffee table, brown curtains and the city in the window" fetchpriority="high"><figcaption>The living room</figcaption></figure>
-      <figure class="pc pc-r"><img src="{{IMG:n-kitchen.jpg}}" alt="The kitchen: black granite counter, hob and cabinets" decoding="async"><figcaption>The kitchen</figcaption></figure>
-    </div>
+    <picture class="hp">
+      <source media="(max-width:760px)" srcset="{{IMG:n-living.jpg}}">
+      <img id="heroImg" src="{{IMG:hero-living.jpg}}" alt="The Halapeno Homes living room: a beige sofa and two ottomans around a round wooden table, brown curtains, a tall window and the kitchen counter beyond" fetchpriority="high">
+    </picture>
+    <div class="scrim" aria-hidden="true"></div>
     <div class="panel l" id="pl"></div><div class="panel r" id="pr"></div>
-    <i class="dot a" id="dotA"></i><i class="dot b" id="dotB"></i>
     <h1 class="mark" id="mark"><span id="w1">Halapeno</span><span id="w2">Homes</span></h1>
-    <div class="meta tl">Ahmedabad</div>
-    <div class="meta br">Scroll to open<span class="scr"></span></div>
-    <div class="hero-acts" id="heroActs"><a class="btn solid" href="#book">Book a visit</a><a class="btn play" href="#gallery" data-lb="video">Watch the walk-through<i>▶</i></a></div>
+    <div class="hero-copy" id="heroCopy">
+      <span class="lbl">Curated coliving · Ahmedabad</span>
+      <h2>Finally feels like <span class="script">ghar.</span></h2>
+      <p>Handpicked housemates. No curfew. Housekeeping, Wi-Fi and gas in the rent.</p>
+      <div class="acts"><a class="btn solid" href="#book">Book a visit</a><a class="btn ghost" href="#gallery" data-lb="video">Watch the walk-through<i>▶</i></a></div>
+    </div>
+    <div class="meta br" id="scrollCue">Scroll<span class="scr"></span></div>
   </div>
 </section>
 
@@ -540,41 +542,20 @@ $("#yr").textContent=new Date().getFullYear();
 /* ---- nav ---- */
 const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $$("#menu a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
 
-/* ---- PORTAL: everything bound to scroll position (reversible) ---- */
-(function portal(){
-  const portal=$("#portal"), pl=$("#pl"), pr=$("#pr"), cards={c:$(".pc-c"),l:$(".pc-l"),r:$(".pc-r")}, mark=$("#mark"), w1=$("#w1"), w2=$("#w2"), dA=$("#dotA"), dB=$("#dotB"), metas=$$(".meta");
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  const gapPx=()=>parseFloat(getComputedStyle(mark).columnGap||getComputedStyle(mark).gap)||0;
-  let ticking=false, mx=0, my=0;
-  if(matchMedia("(pointer:fine)").matches) addEventListener("pointermove",ev=>{mx=ev.clientX/innerWidth-.5; my=ev.clientY/innerHeight-.5; req();},{passive:true});
+/* ---- HERO: the panels part once on load; then the photo drifts slower than the page ---- */
+(function hero(){
+  const img=$("#heroImg"), copy=$("#heroCopy"), cue=$("#scrollCue"), nav=$("#nav");
+  let ticking=false, settled=false, started=false;
+  const start=()=>{ if(started) return; started=true; setTimeout(()=>{document.documentElement.classList.add("open"); setTimeout(()=>settled=true,1500);},380); };
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ document.documentElement.classList.add("no-intro"); settled=true; }
+  else { if(img.complete&&img.naturalWidth) start(); else { img.addEventListener("load",start,{once:true}); setTimeout(start,2500); } }   // the panels part once the photo behind them is ready
   function render(){
     ticking=false;
-    const vh=innerHeight, total=portal.offsetHeight-vh, y=Math.min(Math.max(-portal.getBoundingClientRect().top,0),total);
-    const p=total>0?y/total:0, e=ease(p);
-    // panels clear the frame entirely
-    pl.style.transform=`translate3d(${-e*115}%,0,0)`; pr.style.transform=`translate3d(${e*115}%,0,0)`;
-    // image settles, duotone rises
-    // the three cards rise and settle as the panels part (centre first, sides a beat later)
-    const kc=Math.min(1,Math.max(0,(e-.15)/.55)), ks=Math.min(1,Math.max(0,(e-.3)/.55));
-    // a gentle pointer parallax once open: the side cards sit a layer deeper, so they drift a little more
-    const px=mx*e, py=my*e;
-    cards.c.style.opacity=kc.toFixed(3); cards.c.style.transform=`translateX(calc(-50% + ${(px*-10).toFixed(1)}px)) translateY(${(40*(1-kc)+py*-6).toFixed(1)}px) scale(${(.94+.06*kc).toFixed(3)})`;
-    cards.l.style.opacity=ks.toFixed(3); cards.l.style.transform=`translate(${(px*-20).toFixed(1)}px,${(60*(1-ks)+py*-12).toFixed(1)}px) rotate(${(-5*ks).toFixed(2)}deg)`;
-    cards.r.style.opacity=ks.toFixed(3); cards.r.style.transform=`translate(${(px*-20).toFixed(1)}px,${(60*(1-ks)+py*-12).toFixed(1)}px) rotate(${(5*ks).toFixed(2)}deg)`;
-    // dots travel to opposite corners
-    dA.style.transform=`translate(calc(-50% + ${-e*46}vw), calc(-50% + ${-e*42}vh))`; dB.style.transform=`translate(calc(-50% + ${e*46}vw), calc(-50% + ${e*42}vh))`;
-    // wordmark grows while tracking tightens; halves travel ~half their width to opposite edges
-    // grow + tighten together; cap the scale so the open title still fits the viewport
-    const pad=Math.max(16,innerWidth*.03), T=w1.offsetWidth+w2.offsetWidth+gapPx(), sMax=Math.max(1,Math.min(1.08,(innerWidth-2*pad)/T)), s=1+(sMax-1)*e;
-    const lift=innerWidth<=640?32:30;   // from the centre of the closed panels up to a title band above the cards
-    mark.style.transform=`translateY(calc(-50% - ${(e*lift).toFixed(2)}svh)) scale(${s})`; mark.style.letterSpacing=(-.02-.04*e)+"em";
-    // halves travel outward until their outer edges reach the page padding
-    const room=Math.max(0,(innerWidth/2-pad)-(T/2)*s)/s;           // px of travel available inside the scaled title
-    const tx=Math.min(room, w1.offsetWidth*.5)*e;                   // ≈ half their own width, never past the edge
-    w1.style.transform=`translate3d(${-tx}px,0,0)`; w2.style.transform=`translate3d(${tx}px,0,0)`;
-    metas.forEach(m=>m.style.opacity=(1-Math.min(1,p*2.2)).toFixed(3));
-    $("#heroActs").classList.toggle("on",e>.85);
-    $("#nav").style.background=`rgba(124,113,78,${.55+.3*Math.min(1,p*2)})`;
+    const y=Math.max(0,scrollY), h=innerHeight, p=Math.min(1,y/h);
+    img.style.transform=`translate3d(0,${(y*.18).toFixed(1)}px,0)`;
+    if(settled){ copy.style.transform=`translate3d(0,${(y*.10).toFixed(1)}px,0)`; copy.style.opacity=(1-p*1.4).toFixed(3); }
+    cue.style.opacity=(1-Math.min(1,p*3)).toFixed(3);
+    nav.style.background=`rgba(124,113,78,${.55+.3*Math.min(1,p*2)})`;
   }
   const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(render)}};
   addEventListener("scroll",req,{passive:true}); addEventListener("resize",req); render();
