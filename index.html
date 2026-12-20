@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halapeno Homes | Curated coliving in Ahmedabad, off S.G. Highway</title>
-<meta name="description" content="Furnished shared flats for working professionals in a gated society off S.G. Highway, Ahmedabad. Handpicked housemates, no curfew, housekeeping, Wi-Fi and gas in the rent. Book a visit.">
+<title>Halapeno Homes | Coliving in Ahmedabad, off S.G. Highway</title>
+<meta name="description" content="Furnished shared flats for working professionals off S.G. Highway, Ahmedabad. Handpicked housemates, no curfew, housekeeping, Wi-Fi and gas in the rent. Book a visit.">
 <meta property="og:title" content="Halapeno Homes">
 <meta property="og:site_name" content="Halapeno Homes">
 <meta property="og:description" content="Furnished shared flats for working professionals, off S.G. Highway. Handpicked housemates, no curfew, housekeeping, Wi-Fi and gas in the rent.">
@@ -65,6 +65,9 @@
   ::selection{background:var(--cream);color:var(--brown)}
   .wrap{width:min(1280px,calc(100vw - 2*clamp(20px,4vw,56px)));margin:0 auto}
   h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1;color:var(--cream)}
+  .h2t{margin-top:20px}
+  .skip{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;border-radius:999px;background:var(--cream);color:var(--brown);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:top .15s}
+  .skip:focus{top:calc(var(--nav) + 10px);outline:2px solid var(--brown);outline-offset:2px}
   .lbl{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2)}
   .lbl.acc{color:var(--ink-2)}
   .lbl.acc::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:1px}
@@ -78,12 +81,15 @@
   /* ===== NAV ===== */
   .nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;background:rgba(124,113,78,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
   .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .wordmark{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .wordmark{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;padding:10px 0;display:inline-flex;align-items:center}
   .wordmark i{font-style:normal;color:var(--acc)}
   .links{display:flex;gap:28px}
   .links a{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2);transition:color .2s}
   .links a:hover{color:var(--acc)}
   .nav .btn{height:34px;padding:0 16px;font-size:10px}
+  .nav .links a{display:inline-flex;align-items:center;min-height:44px}
+  .burger{flex-shrink:0}
+  @media (max-width:400px){ .nav .btn{display:none} }
 
   /* ===== PORTAL HERO ===== */
   .portal{height:250vh;position:relative}
@@ -126,7 +132,7 @@
   .homes .cta{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:600;font-size:clamp(20px,2vw,26px);color:var(--cream);border-bottom:2px solid var(--acc);padding-bottom:4px;transition:border-color .25s}
   .homes .cta:hover{border-color:var(--cream)}
   .homes h2 .script{font-size:1.2em;color:var(--acc-2)}
-  .homes .lede{margin-top:26px;color:var(--ink-2);max-width:46ch;font-size:15px;line-height:1.7}
+  .homes .lede{margin-top:26px;color:var(--ink);max-width:46ch;font-size:15px;line-height:1.7}
   .homes .acts{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
   .deckwrap{display:flex;flex-direction:column;align-items:center;gap:18px}
   .deck{position:relative;width:min(calc(100% - 56px),520px);aspect-ratio:1;outline:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -147,7 +153,7 @@
   .card.type ul li::before{content:"·";color:var(--acc);margin-right:8px}
   .card.type ul li:first-child::before{content:none}
   .card.type svg{width:100%;height:auto;margin-bottom:auto}
-  .hint{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+  .hint{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600}
   .hint b{color:var(--ink);font-weight:400}
   .dots{display:flex;gap:8px}
   .dots i{width:5px;height:5px;border-radius:50%;background:var(--hair-2);transition:background .3s,transform .3s;cursor:pointer;padding:0;box-sizing:content-box;border:6px solid transparent;background-clip:padding-box}
@@ -215,7 +221,7 @@
   .missed h2{font-size:clamp(38px,5.4vw,80px)}
   .missed h2 .script{font-size:1.2em;color:var(--acc-2)}
   .missed .big{margin-top:26px;font-family:var(--display);font-weight:600;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;color:var(--cream);max-width:26ch;line-height:1.2}
-  .missed .lede{margin-top:14px;color:var(--ink-2);max-width:52ch;font-size:17px;line-height:1.7}
+  .missed .lede{margin-top:14px;color:var(--ink);max-width:52ch;font-size:17px;line-height:1.7}
   .twin{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:44px;align-items:start}
   .twin>*{scroll-margin-top:96px}
   .box{border:1px solid var(--hair-2);border-radius:18px;background:rgba(84,62,44,.25)}
@@ -230,12 +236,17 @@
   .box.form{padding:24px 26px 26px}
   .box-h{font-family:var(--display);font-weight:600;font-size:clamp(20px,2vw,26px);color:var(--cream);margin-bottom:18px}
   .form label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
-  .form input,.form select{display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:12px;border:1px solid var(--hair-2);background:rgba(234,220,204,.06);color:var(--ink);font:400 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;outline:0}
+  .form input,.form select{display:block;width:100%;margin-top:8px;padding:13px 14px;border-radius:12px;border:1px solid var(--hair-2);background:rgba(234,220,204,.06);color:var(--ink);font:400 16px/1.3 var(--sans);letter-spacing:0;text-transform:none;outline:0}
   .form input::placeholder{color:rgba(234,220,204,.4)}
-  .form input:focus,.form select:focus{border-color:var(--acc)}
+  .form input:focus,.form select:focus{border-color:var(--acc);outline:0}
+  .form input:focus-visible,.form select:focus-visible{border-color:var(--cream);box-shadow:0 0 0 3px rgba(234,220,204,.22)}
+  .form input[aria-invalid="true"]{border-color:var(--cream);background:rgba(234,220,204,.1)}
+  .form .err{margin:8px 0 14px;font-size:12.5px;line-height:1.5;color:var(--cream)}
+  .form .err:empty{display:none}
+  .form label+input{margin-top:8px}
   .form select option{color:var(--brown)}
   .form button{width:100%;justify-content:center;margin-top:6px;height:46px}
-  .form .fine{margin-top:12px;font-size:12px;color:var(--ink-2);line-height:1.6}
+  .form .fine{margin-top:12px;font-size:12px;color:var(--ink-2);line-height:1.6;max-width:60ch}
   .form .fine.ok{color:var(--cream);font-weight:600}
   .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
@@ -258,7 +269,8 @@
   .close .fine{margin-top:16px;color:var(--ink-2);font-size:12px;letter-spacing:.02em;max-width:60ch;line-height:1.7}
   .close .acts{display:flex;gap:12px;flex-wrap:wrap}
   .foot{margin-top:70px;padding:18px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--ink-2)}
-  .foot .l{display:flex;gap:26px;flex-wrap:wrap}
+  .foot .l{display:flex;gap:4px 26px;flex-wrap:wrap}
+  .foot a{display:inline-flex;align-items:center;min-height:44px}
   .foot a:hover{color:var(--acc)}
   .bigmark{font-family:var(--display);font-weight:600;font-size:12vw;letter-spacing:-.04em;line-height:.82;white-space:nowrap;text-align:center;color:var(--ink);margin-top:20px;padding-bottom:28px;user-select:none}
   .bigmark i{font-style:normal;color:var(--acc)}
@@ -267,7 +279,8 @@
   .js-motion .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
   .js-motion .rv.in{opacity:1;transform:none}
   .js-motion .rv.d1{transition-delay:.08s}.js-motion .rv.d2{transition-delay:.16s}.js-motion .rv.d3{transition-delay:.24s}
-  .burger{display:none;width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  .burger{display:none;width:44px;height:44px;margin-right:-12px;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;border-radius:12px}
+  .burger:focus-visible{outline:2px solid var(--cream);outline-offset:-4px}
   .burger span{width:20px;height:1px;background:var(--ink);display:block}
   .menu{position:fixed;inset:0;z-index:49;background:var(--ground-2);display:none;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,56px);gap:10px}
   .menu.open{display:flex}
@@ -299,6 +312,9 @@
     .box-in .row .lbl{grid-column:1/-1}
     .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:48;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(84,62,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--hair)}
     .sticky .btn{flex:1;justify-content:center;height:44px}
+    .nav .btn{height:40px}
+    .btn{min-height:44px}
+    .cta{display:inline-block;padding:8px 0;margin:-8px 0}
     body{padding-bottom:70px}
     .row{grid-template-columns:1fr auto;padding:18px 0}
     .row .lbl{grid-column:1/-1}
@@ -311,20 +327,21 @@
 
 </head>
 <body>
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
     <a href="#top" class="wordmark" id="wm">Halapeno Homes<i>.</i></a>
     <div class="links">
       <a href="#gallery">Gallery</a><a href="#missed">What's included</a><a href="#close">Contact</a>
     </div>
     <a class="btn solid" id="navBook" href="#book">Book a visit</a>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="menu" id="menu">
   <a href="#gallery">Gallery</a><a href="#missed">What's included</a><a href="#close">Contact</a>
 </div>
 
+<a class="skip" href="#fold">Skip to content</a>
 <main id="top">
 
 <!-- ===== PORTAL HERO ===== -->
@@ -351,7 +368,7 @@
   <div class="wrap">
     <span class="lbl acc rv">What Halapeno Homes means</span>
     <h2 class="rv d1">A curated living space where strangers become friends and a house becomes home, <span class="acc">a space that</span> <span class="script">finally feels like ghar.</span></h2>
-    <ul class="facts rv d2" aria-label="The basics">
+    <ul class="facts rv d2">
       <li>Off S.G. Highway</li><li>Handpicked, verified housemates</li><li>Biometric lock &amp; CCTV</li><li>Housekeeping, Wi-Fi &amp; gas in the rent</li><li>No curfew</li>
     </ul>
     <p class="about rv d3">Halapeno Homes is coliving in Ahmedabad for working professionals: a fully furnished flat in a gated society off S.G. Highway, shared with housemates we've met and verified ourselves. Two rooms with attached bathrooms, a full kitchen, a sofa to come home to, and a biometric lock on the door. If you've been searching for a PG near S.G. Highway and want something that feels like your own place, come and see it.</p>
@@ -363,11 +380,11 @@
   <div class="wrap">
     <div>
       <span class="lbl acc rv">Our homes · Ahmedabad</span>
-      <h2 class="rv d1" style="margin-top:22px">After a long day, all you want is a moment of quiet and a space that feels like <span class="script">yours.</span></h2>
+      <h2 class="rv d1 h2t">After a long day, all you want is a moment of quiet and a space that feels like <span class="script">yours.</span></h2>
       <a class="cta rv d2" href="#book">Come experience it yourself.</a>
     </div>
     <div class="deckwrap rv d1">
-      <div class="deck" id="deck" tabindex="0" role="region" aria-label="Home gallery. Use left and right arrow keys or drag to flip through." aria-roledescription="card deck"></div>
+      <section class="deck" id="deck" tabindex="0" aria-label="Home gallery. Use left and right arrow keys or drag to flip through." aria-roledescription="card deck"></section>
       <div class="hint" id="hint">Drag, or use <b>←</b> <b>→</b> · left is next, right is back</div>
       <div class="dots" id="dots"></div>
     </div>
@@ -378,11 +395,11 @@
 <section class="gallery" id="gallery">
   <div class="wrap">
     <div class="head">
-      <div><span class="lbl acc rv">Gallery</span><h2 class="rv d1" style="margin-top:20px">Have a <span class="script">look around.</span></h2></div>
+      <div><span class="lbl acc rv">Gallery</span><h2 class="rv d1 h2t">Have a <span class="script">look around.</span></h2></div>
       <span class="lbl rv d2" id="galNote">Full house walk-through · 66 seconds</span>
     </div>
     <div class="ggrid">
-      <figure class="vid rv" id="galWrap" data-lb="video"><video id="galVid" src="assets/walk.mp4" poster="assets/walk-poster.jpg" controls muted playsinline preload="none" aria-label="A walk through the whole home, from the front door to the bedrooms"><track kind="captions" src="assets/walk.vtt" srclang="en" label="English"></video></figure>
+      <figure class="vid rv" id="galWrap" data-lb="video"><video id="galVid" src="assets/walk.mp4" poster="assets/walk-poster.jpg" muted playsinline preload="none" tabindex="-1" aria-hidden="true"><track kind="captions" src="assets/walk.vtt" srclang="en" label="English"></video></figure>
       <figure class="rv d1" data-lb="n-living.jpg" data-cap="The living room: sofa, ottomans and a round wooden coffee table by the window"><picture><source type="image/webp" srcset="assets/n-living-480.webp 480w, assets/n-living.webp 960w" sizes="(max-width:760px) 50vw, (max-width:1100px) 33vw, 380px"><img src="assets/n-living.jpg" alt="The living room: sofa, ottomans and a round wooden coffee table by the window" loading="lazy" decoding="async"></picture><figcaption>The living room</figcaption></figure>
       <figure class="rv d2" data-lb="n-bed-1.jpg" data-cap="A bedroom with two beds, reading lights and the city in the window"><picture><source type="image/webp" srcset="assets/n-bed-1-480.webp 480w, assets/n-bed-1.webp 960w" sizes="(max-width:760px) 50vw, (max-width:1100px) 33vw, 380px"><img src="assets/n-bed-1.jpg" alt="A bedroom with two beds, reading lights and the city in the window" loading="lazy" decoding="async"></picture><figcaption>The bedroom</figcaption></figure>
       <figure class="rv" data-lb="n-kitchen.jpg" data-cap="The kitchen: black granite counter, hob and cabinets"><picture><source type="image/webp" srcset="assets/n-kitchen-480.webp 480w, assets/n-kitchen.webp 960w" sizes="(max-width:760px) 50vw, (max-width:1100px) 33vw, 380px"><img src="assets/n-kitchen.jpg" alt="The kitchen: black granite counter, hob and cabinets" loading="lazy" decoding="async"></picture><figcaption>The kitchen</figcaption></figure>
@@ -396,19 +413,12 @@
 </section>
 
 <!-- ===== LIGHTBOX ===== -->
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lb-x" id="lbX" aria-label="Close">×</button>
-  <button class="lb-n lb-prev" id="lbPrev" aria-label="Previous">←</button>
-  <button class="lb-n lb-next" id="lbNext" aria-label="Next">→</button>
-  <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
-  <div class="lb-count" id="lbCount"></div>
-</div>
 
 <!-- ===== TELL US WHAT WE MISSED ===== -->
 <section class="missed" id="missed">
   <div class="wrap">
     <span class="lbl acc rv">What's included</span>
-    <h2 class="rv d1" style="margin-top:20px">Tell us what <span class="script">we missed.</span></h2>
+    <h2 class="rv d1 h2t">Tell us what <span class="script">we missed.</span></h2>
     <p class="big rv d2">What's the one thing you wish your last place had?</p>
     <p class="lede rv d2">We've thought about what makes everyday life easier in a shared home. Take a look at what's included, then come see it for yourself.</p>
     <div class="twin">
@@ -444,15 +454,15 @@
       </details>
       <div class="box form rv d3" id="book">
         <div class="box-h">Book a visit</div>
-        <form id="viewForm" autocomplete="on">
-          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-          <label>Your name<input name="name" required placeholder="So we know who we're talking to"></label>
-          <label>Phone or WhatsApp number<input name="phone" type="tel" required inputmode="tel" placeholder="+91"></label>
+        <form id="viewForm" autocomplete="on" novalidate>
+          <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <label for="f-name">Your name</label><input id="f-name" type="text" name="name" required autocomplete="name" placeholder="So we know who we're talking to" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p>
+          <label for="f-phone">Phone or WhatsApp number</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="e-phone"><p class="err" id="e-phone" role="alert"></p>
           <label>How would you like to see it?
             <select name="how"><option>In person</option><option>On a live video call</option><option>Send me the walk-through video</option></select></label>
           <button class="btn solid" type="submit">Book a visit</button>
           <p class="fine">Opens WhatsApp with your details filled in. Visits are in person, on a live video call, or we send you the full walk-through video. We use your details only to arrange it.</p>
-          <p class="fine ok" id="viewOk" hidden>Got it — we'll be in touch shortly. If WhatsApp didn't open, message us from the button below.</p>
+          <p class="fine ok" id="viewOk" role="status" hidden>Got it — we'll be in touch shortly. If WhatsApp didn't open, message us from the button below.</p>
         </form>
       </div>
     </div>
@@ -465,26 +475,33 @@
     <div class="top">
       <div>
         <span class="lbl acc rv">Book a visit</span>
-        <h2 class="rv d1" style="margin-top:20px">Come see if it <span class="script">feels like ghar.</span></h2>
+        <h2 class="rv d1 h2t">Come see if it <span class="script">feels like ghar.</span></h2>
         <p class="fine rv d2">Halapeno Homes · Curated coliving · Ahmedabad. Halapeno Homes is an independent operator; society amenities are provided by the housing society and subject to its rules and timings.</p>
       </div>
       <div class="acts rv d2">
-        <a class="btn solid" target="_blank" rel="noopener" data-wa="Hi Halapeno Homes! I'd like to book a visit.">WhatsApp us</a>
-        <a class="btn" id="mailBtn">Email</a>
+        <a class="btn solid" href="https://wa.me/919825518567" target="_blank" rel="noopener" data-wa="Hi Halapeno Homes! I'd like to book a visit.">WhatsApp us</a>
+        <a class="btn" id="mailBtn" href="mailto:mananbshah1@gmail.com">Email</a>
       </div>
     </div>
     <div class="foot">
-      <div class="l"><a id="igFoot" target="_blank" rel="noopener">Instagram</a><a id="mailFoot">Email</a><a target="_blank" rel="noopener" data-wa="Hi! I own a flat in Ahmedabad and would like to talk about partnering with Halapeno Homes.">List your flat</a></div>
+      <div class="l"><a id="igFoot" href="https://instagram.com/halapenohomes" target="_blank" rel="noopener">Instagram</a><a id="mailFoot" href="mailto:mananbshah1@gmail.com">Email</a><a href="https://wa.me/919825518567" target="_blank" rel="noopener" data-wa="Hi! I own a flat in Ahmedabad and would like to talk about partnering with Halapeno Homes.">List your flat</a></div>
       <div>© <span id="yr"></span> Halapeno Homes · Ahmedabad</div>
     </div>
     <div class="bigmark" aria-hidden="true">Halapeno Homes<i>.</i></div>
   </div>
 </section>
 </main>
-<div class="sticky" aria-hidden="false">
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-x" id="lbX" type="button" aria-label="Close">×</button>
+  <button class="lb-n lb-prev" id="lbPrev" type="button" aria-label="Previous">←</button>
+  <button class="lb-n lb-next" id="lbNext" type="button" aria-label="Next">→</button>
+  <figure class="lb-fig"><div class="lb-media" id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+<nav class="sticky" aria-label="Quick actions">
   <a class="btn solid" href="#book">Book a visit</a>
   <a class="btn" href="#gallery">Gallery</a>
-</div>
+</nav>
 
 <script>
 /* =========================================================
@@ -544,7 +561,7 @@ $("#yr").textContent=new Date().getFullYear();
 /* ---- footer wordmark: fit to the wrap width ---- */
 (function fit(){const el=$(".bigmark");const f=()=>{el.style.fontSize="100px";const w=el.parentElement.clientWidth;el.style.fontSize=(100*w/el.scrollWidth*.985)+"px"};addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);f()})();
 /* ---- nav ---- */
-const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $$("#menu a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
+const menu=$("#menu"), burger=$("#burger"); burger.onclick=()=>{ const o=menu.classList.toggle("open"); burger.setAttribute("aria-expanded",o?"true":"false"); }; $$("#menu a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
 
 /* ---- PORTAL: bound to scroll position (reversible). The panels part; the wordmark rises away; the rooms drift behind. ---- */
 (function portal(){
@@ -603,8 +620,9 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
     cap.textContent=it.cap; count.textContent=(i+1)+" / "+items.length;
     [items[(i+1)%items.length],items[(i-1+items.length)%items.length]].forEach(x=>{ if(x.img){ const pre=new Image(); pre.src=x.img; } });
   }
-  function open(n){ lastFocus=document.activeElement; lb.hidden=false; document.body.classList.add("lb-open"); show(n); $("#lbX").focus(); track("lightbox_open",{item:items[i].cap}); }
-  function close(){ lb.hidden=true; document.body.classList.remove("lb-open"); media.innerHTML=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  const behind=()=>[...document.querySelectorAll("body > :not(#lb):not(script):not(style)")];
+  function open(n){ lastFocus=document.activeElement; lb.hidden=false; document.body.classList.add("lb-open"); behind().forEach(el=>el.inert=true); show(n); $("#lbX").focus(); track("lightbox_open",{item:items[i].cap}); }
+  function close(){ lb.hidden=true; document.body.classList.remove("lb-open"); behind().forEach(el=>el.inert=false); media.innerHTML=""; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
   $("#heroPhoto").addEventListener("click",()=>{ const n=items.findIndex(x=>x.img&&/n-living\.(jpg|webp)$/.test(x.img)); if(n>=0) open(n); });
   $$("#gallery .ggrid [data-lb]").forEach((f,n)=>{ const b=document.createElement("button"); b.type="button"; b.className="lbo";
     b.setAttribute("aria-label", f.dataset.lb==="video" ? "Play the walk-through film" : "Open photo: "+(f.dataset.cap||"")); f.appendChild(b);
@@ -612,7 +630,8 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
   $$("[data-lb=video]:not(figure)").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(items.findIndex(x=>x.video))}));
   $("#lbX").addEventListener("click",close); $("#lbPrev").addEventListener("click",()=>show(i-1)); $("#lbNext").addEventListener("click",()=>show(i+1));
   lb.addEventListener("click",e=>{ if(e.target===lb) close(); });
-  addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") close(); else if(e.key==="ArrowRight") show(i+1); else if(e.key==="ArrowLeft") show(i-1); });
+  addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") close(); else if(e.key==="ArrowRight") show(i+1); else if(e.key==="ArrowLeft") show(i-1);
+    else if(e.key==="Tab"){ const fs=[...lb.querySelectorAll("button,[href],video,[tabindex]:not([tabindex='-1'])")].filter(x=>!x.disabled&&x.offsetParent!==null); if(!fs.length) return; const a=document.activeElement, first=fs[0], last=fs[fs.length-1]; if(e.shiftKey&&(a===first||!lb.contains(a))){e.preventDefault();last.focus();} else if(!e.shiftKey&&(a===last||!lb.contains(a))){e.preventDefault();first.focus();} } });
   lb.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});
   lb.addEventListener("touchend",e=>{ const dx=e.changedTouches[0].clientX-startX; if(Math.abs(dx)>50) show(dx<0?i+1:i-1); },{passive:true});
 })();
@@ -635,13 +654,24 @@ const menu=$("#menu"); $("#burger").onclick=()=>menu.classList.toggle("open"); $
 /* ---- book a visit: name + number → WhatsApp, pre-filled ---- */
 (function(){
   const f=$("#viewForm"); if(!f) return;
+  const rules={
+    name:v=>v.trim().length>=2?"":"Add your name so we know who we're talking to.",
+    phone:v=>/^(?:\+?91|0)?[6-9]\d{9}$/.test(v.replace(/[\s\-().]/g,""))?"":"Enter a 10-digit Indian mobile number, with or without +91."
+  };
+  const errEl=n=>$("#e-"+n), field=n=>f.elements[n];
+  function check(n,show){ const msg=rules[n](field(n).value); const e=errEl(n); if(show||!msg){ e.textContent=msg; field(n).setAttribute("aria-invalid",msg?"true":"false"); } return !msg; }
+  let pressing=false; f.querySelector("button[type=submit]").addEventListener("pointerdown",()=>{ pressing=true; setTimeout(()=>pressing=false,600); });   // a blur caused by tapping Book a visit must not move the button under the finger; submit validates everything anyway
+  Object.keys(rules).forEach(n=>{ const el=field(n); el.addEventListener("blur",()=>{ if(el.value&&!pressing) check(n,true); }); el.addEventListener("input",()=>{ if(errEl(n).textContent) check(n,false); }); });
   f.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+    const bad=Object.keys(rules).filter(n=>!check(n,true)); if(bad.length){ field(bad[0]).focus(); track("visit_form_error",{field:bad[0]}); return; }
     if(d.company) return;                                   // honeypot: bots fill the hidden field
+    if(performance.now()<3000) return;                       // a human cannot reach and fill this form within 3 s of the page loading
+    d.phone="+91 "+d.phone.replace(/[\s\-().]/g,"").replace(/^(?:\+?91|0)?/,"");
     lead({type:"lead",name:d.name,phone:d.phone,how:d.how});
     track("visit_request",{how:d.how});
     const msg=`Hi Halapeno Homes! I'd like to book a visit.\nName: ${d.name}\nNumber: ${d.phone}\nPreferred: ${d.how}`;
     window.open(wa(msg),"_blank","noopener");
-    $("#viewOk").hidden=false; f.querySelector("button").textContent="Request sent";});
+    $("#viewOk").hidden=false; const sb=f.querySelector("button"); sb.textContent="Request sent"; sb.disabled=true;});
 })();
 
 /* ---- reveals: fire once, never un-reveal; only when motion is allowed ---- */
