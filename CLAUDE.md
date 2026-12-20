@@ -175,6 +175,9 @@ Fixed (all in `src/template.html` unless noted):
 - `vercel.json` — added `Cross-Origin-Opener-Policy: same-origin`.
 Known and accepted: axe still lists the 10.5 px uppercase labels and full-cream text on olive (3.0–3.6:1) — the palette limit recorded in §4q. Cross-browser was Chromium only (no WebKit/Firefox in the sandbox). The contact email is still the owner's personal Gmail — a branded address (e.g. hello@halapenohomes.com via Cloudflare Email Routing) is the owner's call.
 
+## 4s. Branded email (20 Dec 2026)
+Email Routing on the owner's own Cloudflare account (not Plum's — the Cloudflare connector in Cowork is Plum's and does not see this zone) already forwarded manan@/sahil@/siddhesh@halapenohomes.com to personal Gmails. Added **hello@halapenohomes.com → mananbshah1@gmail.com** (Active) through the dashboard in the browser pane. The site's `CONFIG.email`, both `mailto:` links and the JSON-LD `email` now use hello@. Replies still go out from the Gmail address unless the owner sets up "Send mail as" in Gmail (Cloudflare Email Routing is receive-only). The lead-alert address in `leads/Code.gs` stays the Gmail (that is where the alerts are read).
+
 ## 5. Evidence rules (things that must NOT be invented)
 
 - No fabricated testimonials, reviews, press, ratings, resident counts or "X happy residents". A brand-voice card ("What we're building") replaced an earlier invented quote. Add real quotes only with the resident's permission.
