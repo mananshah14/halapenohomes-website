@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.halapenohomes.com/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://www.halapenohomes.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/hero-living.jpg</image:loc><image:title>The living room at Halapeno Homes, Ahmedabad</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-bed-1.jpg</image:loc><image:title>A bedroom with two beds and reading lights</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-kitchen.jpg</image:loc><image:title>The kitchen</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-dining.jpg</image:loc><image:title>Dining</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-bed-2.jpg</image:loc><image:title>The other bedroom</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-wardrobe.jpg</image:loc><image:title>Your wardrobe</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-living-evening.jpg</image:loc><image:title>The living room in the evening</image:title></image:image>
+    <image:image><image:loc>https://www.halapenohomes.com/assets/n-bath.jpg</image:loc><image:title>Attached bathroom</image:title></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.halapenohomes.com/assets/walk-poster.jpg</video:thumbnail_loc>
+      <video:title>Halapeno Homes walk-through: the whole flat in 66 seconds</video:title>
+      <video:description>From the front door and fingerprint lock through the living room, dining, kitchen, both bedrooms, a bathroom and the wardrobes.</video:description>
+      <video:content_loc>https://www.halapenohomes.com/assets/walk.mp4</video:content_loc>
+      <video:duration>66</video:duration>
+      <video:publication_date>2026-12-13</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>

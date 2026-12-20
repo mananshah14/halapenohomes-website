@@ -13,7 +13,7 @@ assert not missing, f"missing assets: {missing}"
 dep = re.sub(r'\{\{IMG:([^}]+)\}\}', lambda m: 'assets/'+m.group(1), tpl)
 dep = re.sub(r'\{\{VID:([^}]+)\}\}', lambda m: 'assets/'+m.group(1), dep)
 i = dep.index('<nav class="nav"')
-html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+html = ('<!doctype html>\n<html lang="en-IN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         + dep[:i] + '</head>\n<body>\n' + dep[i:] + '\n</body>\n</html>\n')
 (root/'index.html').write_text(html)
 # single-file preview with images inlined (for claude.ai artifact republish); not committed
